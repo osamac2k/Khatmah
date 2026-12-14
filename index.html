@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ختمة القرآن الكريم الجماعية</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Cairo', sans-serif; background-color: #f4f7f5; }
+    .quran-font { font-family: 'Amiri', serif; }
+    .juz-card { transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); }
+    .juz-card:active { transform: scale(0.97); }
+  </style>
+</head>
+<body class="min-h-screen pb-28 text-slate-800">
+
+  <!-- Header -->
+  <header class="bg-gradient-to-l from-emerald-900 via-emerald-800 to-teal-800 text-white shadow-lg sticky top-0 z-20">
+    <div class="max-w-3xl mx-auto px-4 py-4">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <h1 id="khatmahTitle" onclick="editTitle()" class="quran-font text-2xl sm:text-3xl font-bold tracking-wide cursor-pointer flex items-center gap-2" title="اضغط لتعديل عنوان الختمة">
+            <span>📖 ختمة القرآن الكريم</span>
+            <span class="text-xs bg-white/15 px-2 py-0.5 rounded-full font-sans font-normal">تعديل ✎</span>
+          </h1>
+          <p id="syncStatus" class="text-emerald-200 text-xs mt-1 flex items-center gap-1.5">
+            <span class="inline-block w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+            جاري الاتصال والمزامنة...
+          </p>
+        </div>
+        <button onclick="openResetModal()" class="bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm px-3 py-2 rounded-xl border border-white/20 transition flex items-center gap-1.5 shrink-0">
+          <span>🔄</span>
+          <span>ختمة جديدة</span>
+        </button>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="mt-4 bg-emerald-950/50 rounded-2xl p-3 border border-white/10">
+        <div class="flex justify-between text-xs sm:text-sm mb-1.5 font-semibold">
+          <span>نسبة إنجاز الختمة</span>
+          <span id="progressText">0 / 30 جزء (0%)</span>
+        </div>
+        <div class="w-full bg-emerald-950 rounded-full h-3 overflow-hidden">
+          <div id="progressBar" class="bg-gradient-to-r from-amber-400 to-emerald-400 h-3 rounded-full transition-all duration-500" style="width: 0%"></div>
+        </div>
+        <div class="grid grid-cols-3 gap-2 mt-3 text-center text-xs">
+          <div class="bg-white/10 rounded-lg py-1.5">
+            <span class="block text-emerald-200">متاح</span>
+            <strong id="countAvailable" class="text-base text-white">30</strong>
+          </div>
+          <div class="bg-amber-500/20 rounded-lg py-1.5 border border-amber-400/20">
+            <span class="block text-amber-200">جاري القراءة</span>
+            <strong id="countReading" class="text-base text-amber-300">0</strong>
+          </div>
+          <div class="bg-emerald-400/20 rounded-lg py-1.5 border border-emerald-300/20">
+            <span class="block text-emerald-100">تمت القراءة</span>
+            <strong id="countCompleted" class="text-base text-emerald-300">0</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Filter Tabs -->
+  <main class="max-w-3xl mx-auto px-4 pt-4">
+    <div class="flex gap-2 overflow-x-auto pb-2 mb-3 no-scrollbar">
+      <button onclick="setFilter('all')" id="filter-all" class="filter-btn bg-emerald-700 text-white px-4 py-1.5 rounded-full text-sm font-semibold shadow-sm shrink-0">الكل (30)</button>
+      <button onclick="setFilter('available')" id="filter-available" class="filter-btn bg-white text-slate-600 border border-slate-200 px-4 py-1.5 rounded-full text-sm font-semibold shrink-0">المتاح</button>
+      <button onclick="setFilter('reading')" id="filter-reading" class="filter-btn bg-white text-slate-600 border border-slate-200 px-4 py-1.5 rounded-full text-sm font-semibold shrink-0">جاري القراءة</button>
+      <button onclick="setFilter('completed')" id="filter-completed" class="filter-btn bg-white text-slate-600 border border-slate-200 px-4 py-1.5 rounded-full text-sm font-semibold shrink-0">المكتمل ✅</button>
+    </div>
+
+    <!-- 30 Juz Grid -->
+    <div id="juzGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
+      <!-- Cards injected by JS -->
+    </div>
+  </main>
+
+  <!-- Fixed Bottom WhatsApp Share Bar -->
+  <div class="fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur border-t border-slate-200 p-3 z-20 shadow-[0_-4px_20px_rgba(0,0,0,0.05)]">
+    <div class="max-w-3xl mx-auto flex gap-2">
+      <button onclick="shareWhatsApp()" class="flex-1 bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold py-3 px-4 rounded-xl shadow-md flex items-center justify-center gap-2 transition">
+        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+        <span>مشاركة التقرير على واتساب</span>
+      </button>
+      <button onclick="copySummary()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-3 px-4 rounded-xl border border-slate-200 transition" title="نسخ ملخص الأجزاء">
+        📋 نسخ
+      </button>
+    </div>
+  </div>
+
+  <!-- Action Modal -->
+  <div id="actionModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl transform transition-all">
+      <div class="flex justify-between items-center border-b border-slate-100 pb-3 mb-4">
+        <h3 id="modalTitle" class="text-lg font-bold text-emerald-900">الجزء الأول</h3>
+        <button onclick="closeModal()" class="text-slate-400 hover:text-slate-600 text-2xl leading-none">&times;</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Reset Confirmation Modal -->
+  <div id="resetModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl">
+      <h3 class="text-lg font-bold text-rose-700 mb-2">⚠️ بدء ختمة جديدة؟</h3>
+      <p class="text-sm text-slate-600 mb-4">سيتم تصفير جميع الأجزاء ومسح أسماء القراء الحاليين للبدء من جديد. هل أنت متأكد؟</p>
+      <div class="flex gap-2">
+        <button onclick="confirmReset()" class="flex-1 bg-rose-600 hover:bg-rose-700 text-white font-bold py-2.5 rounded-xl transition">نعم، صفّر الختمة</button>
+        <button onclick="closeResetModal()" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-2.5 rounded-xl transition">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-sm px-4 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-300 z-50"></div>
+
+  <script>
+    const JUZ_NAMES = [
+      "الجزء الأول", "الجزء الثاني", "الجزء الثالث", "الجزء الرابع", "الجزء الخامس",
+      "الجزء السادس", "الجزء السابع", "الجزء الثامن", "الجزء التاسع", "الجزء العاشر",
+      "الجزء الحادي عشر", "الجزء الثاني عشر", "الجزء الثالث عشر", "الجزء الرابع عشر", "الجزء الخامس عشر",
+      "الجزء السادس عشر", "الجزء السابع عشر", "الجزء الثامن عشر", "الجزء التاسع عشر", "الجزء العشرون",
+      "الجزء الحادي والعشرون", "الجزء الثاني والعشرون", "الجزء الثالث والعشرون", "الجزء الرابع والعشرون", "الجزء الخامس والعشرون",
+      "الجزء السادس والعشرون", "الجزء السابع والعشرون", "الجزء الثامن والعشرون", "الجزء التاسع والعشرون", "الجزء الثلاثون"
+    ];
+
+    // Cloud JSON Blob storage for instant zero-config real-time sharing across devices
+    const STORAGE_KEY = 'khatmah_group_osama_2026_v1';
+    const API_URL = 'https://jsonblob.com/api/jsonBlob';
+    let blobId = new URLSearchParams(window.location.search).get('id') || localStorage.getItem(STORAGE_KEY + '_blob');
+
+    let state = {
+      title: "📖 ختمة القرآن الكريم",
+      parts: Array.from({ length: 30 }, (_, i) => ({
+        number: i + 1,
+        status: 'available', // 'available' | 'reading' | 'completed'
+        reader: ''
+      }))
+    };
+
+    let currentFilter = 'all';
+    let selectedJuz = null;
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('opacity-0');
+      setTimeout(() => t.classList.add('opacity-0'), 2500);
+    }
+
+    function setSyncUI(status, text) {
+      const el = document.getElementById('syncStatus');
+      const dotColor = status === 'ok' ? 'bg-emerald-400' : status === 'syncing' ? 'bg-amber-400 animate-pulse' : 'bg-rose-400';
+      el.innerHTML = `<span class="inline-block w-2 h-2 rounded-full ${dotColor}"></span> ${text}`;
+    }
+
+    async function initCloudSync() {
+      // Load local cache first for instant render
+      const cached = localStorage.getItem(STORAGE_KEY);
+      if (cached) {
+        try { state = JSON.parse(cached); } catch (e) {}
+      }
+      render();
+
+      try {
+        if (!blobId) {
+          const res = await fetch(API_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify(state)
+          });
+          const locationHeader = res.headers.get('Location') || res.headers.get('x-jsonblob');
+          if (locationHeader) {
+            blobId = locationHeader.split('/').pop();
+            localStorage.setItem(STORAGE_KEY + '_blob', blobId);
+            const newUrl = new URL(window.location.href);
+            newUrl.searchParams.set('id', blobId);
+            window.history.replaceState({}, '', newUrl);
+          }
+          setSyncUI('ok', 'متصل ومُزامن لحظياً مع الجروب');
+        } else {
+          localStorage.setItem(STORAGE_KEY + '_blob', blobId);
+          await fetchRemoteState();
+        }
+      } catch (err) {
+        setSyncUI('err', 'يعمل محلياً (تحقق من الاتصال للمزامنة)');
+      }
+
+      // Poll every 4 seconds for live updates from group members
+      setInterval(() => {
+        if (blobId && document.visibilityState === 'visible') {
+          fetchRemoteState(true);
+        }
+      }, 4000);
+    }
+
+    async function fetchRemoteState(silent = false) {
+      if (!blobId) return;
+      try {
+        const res = await fetch(`${API_URL}/${blobId}`, { headers: { 'Accept': 'application/json' } });
+        if (res.ok) {
+          const remote = await res.json();
+          if (remote && Array.isArray(remote.parts) && remote.parts.length === 30) {
+            if (JSON.stringify(remote) !== JSON.stringify(state)) {
+              state = remote;
+              localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+              render();
+            }
+            if (!silent) setSyncUI('ok', 'متصل ومُزامن لحظياً مع الجروب');
+          }
+        }
+      } catch (e) {
+        if (!silent) setSyncUI('err', 'تعذر تحديث البيانات من السحابة');
+      }
+    }
+
+    async function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      render();
+      if (!blobId) return;
+      setSyncUI('syncing', 'جاري حفظ التحديث...');
+      try {
+        await fetch(`${API_URL}/${blobId}`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify(state)
+        });
+        setSyncUI('ok', 'تم الحفظ والمزامنة مع الجروب ✓');
+      } catch (e) {
+        setSyncUI('err', 'تم الحفظ على جهازك (تعذر الرفع للسحابة)');
+      }
+    }
+
+    function render() {
+      document.getElementById('khatmahTitle').innerHTML = `<span>${escapeHtml(state.title)}</span><span class="text-xs bg-white/15 px-2 py-0.5 rounded-full font-sans font-normal">تعديل ✎</span>`;
+
+      const completed = state.parts.filter(p => p.status === 'completed').length;
+      const reading = state.parts.filter(p => p.status === 'reading').length;
+      const available = 30 - completed - reading;
+      const pct = Math.round((completed / 30) * 100);
+
+      document.getElementById('countAvailable').textContent = available;
+      document.getElementById('countReading').textContent = reading;
+      document.getElementById('countCompleted').textContent = completed;
+      document.getElementById('progressText').textContent = `${completed} / 30 جزء (${pct}%)`;
+      document.getElementById('progressBar').style.width = `${pct}%`;
+
+      const grid = document.getElementById('juzGrid');
+      grid.innerHTML = '';
+
+      state.parts.forEach((part, idx) => {
+        if (currentFilter !== 'all' && part.status !== currentFilter) return;
+
+        let cardStyle = 'bg-white border-slate-200 hover:border-emerald-400';
+        let badge = '<span class="text-[11px] bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full font-semibold">متاح للحجز</span>';
+        let readerHtml = '<span class="text-xs text-slate-400 mt-1 block">اضغط للاختيار</span>';
+
+        if (part.status === 'reading') {
+          cardStyle = 'bg-amber-50 border-amber-300 shadow-sm';
+          badge = '<span class="text-[11px] bg-amber-200/80 text-amber-900 px-2 py-0.5 rounded-full font-bold">⏳ جاري القراءة</span>';
+          readerHtml = `<span class="text-xs font-bold text-amber-950 mt-1.5 block truncate">👤 ${escapeHtml(part.reader)}</span>`;
+        } else if (part.status === 'completed') {
+          cardStyle = 'bg-emerald-50 border-emerald-400 shadow-sm';
+          badge = '<span class="text-[11px] bg-emerald-600 text-white px-2 py-0.5 rounded-full font-bold">✅ تمت القراءة</span>';
+          readerHtml = `<span class="text-xs font-bold text-emerald-900 mt-1.5 block truncate">👤 ${escapeHtml(part.reader)}</span>`;
+        }
+
+        const card = document.createElement('button');
+        card.onclick = () => openJuzModal(idx);
+        card.className = `juz-card border-2 rounded-2xl p-3 text-right flex flex-col justify-between min-h-[104px] ${cardStyle}`;
+        card.innerHTML = `
+          <div class="flex items-center justify-between w-full">
+            <span class="w-7 h-7 rounded-lg bg-emerald-800 text-white text-xs font-bold flex items-center justify-center">${part.number}</span>
+            ${badge}
+          </div>
+          <div class="mt-2 w-full">
+            <div class="font-bold text-sm text-slate-800">${JUZ_NAMES[idx]}</div>
+            ${readerHtml}
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function setFilter(f) {
+      currentFilter = f;
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.className = 'filter-btn bg-white text-slate-600 border border-slate-200 px-4 py-1.5 rounded-full text-sm font-semibold shrink-0';
+      });
+      document.getElementById('filter-' + f).className = 'filter-btn bg-emerald-700 text-white px-4 py-1.5 rounded-full text-sm font-semibold shadow-sm shrink-0';
+      render();
+    }
+
+    function openJuzModal(idx) {
+      selectedJuz = idx;
+      const part = state.parts[idx];
+      const savedName = localStorage.getItem('khatmah_user_name') || '';
+      document.getElementById('modalTitle').textContent = `${JUZ_NAMES[idx]} (رقم ${part.number})`;
+      const body = document.getElementById('modalBody');
+
+      if (part.status === 'available') {
+        body.innerHTML = `
+          <label class="block text-sm font-semibold text-slate-700 mb-1.5">اكتب اسمك لحجز الجزء:</label>
+          <input id="readerInput" type="text" value="${escapeHtml(savedName)}" placeholder="مثال: أسامة حسن" class="w-full border-2 border-slate-200 focus:border-emerald-600 rounded-xl px-3.5 py-2.5 text-sm outline-none mb-4" />
+          <button onclick="reserveJuz()" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-3 rounded-xl shadow transition">
+            📖 حجز الجزء والبدء في القراءة
+          </button>
+        `;
+        setTimeout(() => document.getElementById('readerInput')?.focus(), 100);
+      } else if (part.status === 'reading') {
+        body.innerHTML = `
+          <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 mb-4 text-sm">
+            <span class="text-slate-600">القارئ الحالي:</span>
+            <strong class="text-amber-950 block text-base mt-0.5">👤 ${escapeHtml(part.reader)}</strong>
+          </div>
+          <div class="space-y-2.5">
+            <button onclick="completeJuz()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-xl shadow transition">
+              ✅ تمت القراءة بحمد الله
+            </button>
+            <button onclick="releaseJuz()" class="w-full bg-rose-50 hover:bg-rose-100 text-rose-700 font-semibold py-2.5 rounded-xl border border-rose-200 transition text-sm">
+              إلغاء الحجز وإتاحته لغيري
+            </button>
+          </div>
+        `;
+      } else {
+        body.innerHTML = `
+          <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 mb-4 text-sm">
+            <span class="text-emerald-700 font-semibold">تقبّل الله طاعتكم 🤲</span>
+            <strong class="text-emerald-950 block text-base mt-1">أتمّ قراءته: ${escapeHtml(part.reader)}</strong>
+          </div>
+          <div class="space-y-2">
+            <button onclick="backToReading()" class="w-full bg-amber-100 hover:bg-amber-200 text-amber-900 font-semibold py-2.5 rounded-xl text-sm transition">
+              تراجع (إرجاعه إلى جاري القراءة)
+            </button>
+            <button onclick="releaseJuz()" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-semibold py-2 rounded-xl text-xs transition">
+              إلغاء وتفريغ الجزء
+            </button>
+          </div>
+        `;
+      }
+
+      const modal = document.getElementById('actionModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('actionModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function reserveJuz() {
+      const name = document.getElementById('readerInput').value.trim();
+      if (!name) {
+        showToast('من فضلك اكتب اسمك أولاً');
+        return;
+      }
+      localStorage.setItem('khatmah_user_name', name);
+      state.parts[selectedJuz].status = 'reading';
+      state.parts[selectedJuz].reader = name;
+      closeModal();
+      saveState();
+      showToast(`تم حجز ${JUZ_NAMES[selectedJuz]} باسم ${name}`);
+    }
+
+    function completeJuz() {
+      state.parts[selectedJuz].status = 'completed';
+      closeModal();
+      saveState();
+      showToast(`تقبل الله! تم إتمام ${JUZ_NAMES[selectedJuz]} ✅`);
+    }
+
+    function backToReading() {
+      state.parts[selectedJuz].status = 'reading';
+      closeModal();
+      saveState();
+    }
+
+    function releaseJuz() {
+      state.parts[selectedJuz].status = 'available';
+      state.parts[selectedJuz].reader = '';
+      closeModal();
+      saveState();
+      showToast('تم إتاحة الجزء مرة أخرى');
+    }
+
+    function editTitle() {
+      const next = prompt('اكتب عنوان أو نية الختمة:', state.title);
+      if (next && next.trim()) {
+        state.title = next.trim();
+        saveState();
+      }
+    }
+
+    function openResetModal() {
+      const m = document.getElementById('resetModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeResetModal() {
+      const m = document.getElementById('resetModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function confirmReset() {
+      state.parts = Array.from({ length: 30 }, (_, i) => ({
+        number: i + 1,
+        status: 'available',
+        reader: ''
+      }));
+      closeResetModal();
+      saveState();
+      showToast('تم بدء ختمة جديدة بنجاح');
+    }
+
+    function buildSummaryText() {
+      const completed = state.parts.filter(p => p.status === 'completed');
+      const reading = state.parts.filter(p => p.status === 'reading');
+      const available = state.parts.filter(p => p.status === 'available');
+
+      let msg = `*${state.title}*
+`;
+      msg += `📊 الإنجاز: ${completed.length} من 30 جزء
+
+`;
+
+      if (available.length > 0) {
+        msg += `🟢 *الأجزاء المتاحة (${available.length}):*
+`;
+        msg += available.map(p => p.number).join(' - ') + '
+
+';
+      } else {
+        msg += `🎉 *تم حجز جميع الأجزاء بفضل الله!*
+
+`;
+      }
+
+      if (reading.length > 0) {
+        msg += `⏳ *جاري القراءة:*
+`;
+        reading.forEach(p => { msg += `• جزء ${p.number}: ${p.reader}
+`; });
+        msg += '
+';
+      }
+
+      if (completed.length > 0) {
+        msg += `✅ *تمت القراءة:*
+`;
+        completed.forEach(p => { msg += `• جزء ${p.number}: ${p.reader}
+`; });
+        msg += '
+';
+      }
+
+      msg += `🔗 *رابط المشاركة والحجز المباشر:*
+${window.location.href}`;
+      return msg;
+    }
+
+    function shareWhatsApp() {
+      const text = encodeURIComponent(buildSummaryText());
+      window.open(`https://wa.me/?text=${text}`, '_blank');
+    }
+
+    function copySummary() {
+      navigator.clipboard.writeText(buildSummaryText()).then(() => {
+        showToast('تم نسخ التقرير والرابط للحافظة 📋');
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    initCloudSync();
+  </script>
+</body>
+</html>
