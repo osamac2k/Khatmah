@@ -128,25 +128,32 @@
       "الجزء السادس والعشرون", "الجزء السابع والعشرون", "الجزء الثامن والعشرون", "الجزء التاسع والعشرون", "الجزء الثلاثون"
     ];
 
-    // Cloud JSON Blob storage for instant zero-config real-time sharing across devices
-    const STORAGE_KEY = 'khatmah_group_osama_2026_v1';
+    const STORAGE_KEY = 'khatmah_group_osama_2026_v2';
     const API_URL = 'https://jsonblob.com/api/jsonBlob';
     let blobId = new URLSearchParams(window.location.search).get('id') || localStorage.getItem(STORAGE_KEY + '_blob');
 
-    let state = {
-      title: "📖 ختمة القرآن الكريم",
-      parts: Array.from({ length: 30 }, (_, i) => ({
-        number: i + 1,
-        status: 'available', // 'available' | 'reading' | 'completed'
-        reader: ''
-      }))
-    };
+    function createDefaultState() {
+      return {
+        title: "📖 ختمة القرآن الكريم",
+        parts: Array.from({ length: 30 }, (_, i) => ({
+          number: i + 1,
+          status: 'available',
+          reader: ''
+        }))
+      };
+    }
 
+    let state = createDefaultState();
     let currentFilter = 'all';
     let selectedJuz = null;
 
+    function isValidState(obj) {
+      return Boolean(obj && typeof obj.title === 'string' && Array.isArray(obj.parts) && obj.parts.length === 30);
+    }
+
     function showToast(msg) {
       const t = document.getElementById('toast');
+      if (!t) return;
       t.textContent = msg;
       t.classList.remove('opacity-0');
       setTimeout(() => t.classList.add('opacity-0'), 2500);
@@ -154,15 +161,18 @@
 
     function setSyncUI(status, text) {
       const el = document.getElementById('syncStatus');
+      if (!el) return;
       const dotColor = status === 'ok' ? 'bg-emerald-400' : status === 'syncing' ? 'bg-amber-400 animate-pulse' : 'bg-rose-400';
-      el.innerHTML = `<span class="inline-block w-2 h-2 rounded-full ${dotColor}"></span> ${text}`;
+      el.innerHTML = `<span class="inline-block w-2 h-2 rounded-full ${dotColor}"></span> ${escapeHtml(text)}`;
     }
 
     async function initCloudSync() {
-      // Load local cache first for instant render
       const cached = localStorage.getItem(STORAGE_KEY);
       if (cached) {
-        try { state = JSON.parse(cached); } catch (e) {}
+        try {
+          const parsed = JSON.parse(cached);
+          if (isValidState(parsed)) state = parsed;
+        } catch (e) {}
       }
       render();
 
@@ -173,15 +183,19 @@
             headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
             body: JSON.stringify(state)
           });
-          const locationHeader = res.headers.get('Location') || res.headers.get('x-jsonblob');
-          if (locationHeader) {
-            blobId = locationHeader.split('/').pop();
-            localStorage.setItem(STORAGE_KEY + '_blob', blobId);
-            const newUrl = new URL(window.location.href);
-            newUrl.searchParams.set('id', blobId);
-            window.history.replaceState({}, '', newUrl);
+          if (res.ok) {
+            const locationHeader = res.headers.get('Location') || res.headers.get('x-jsonblob');
+            if (locationHeader) {
+              blobId = locationHeader.split('/').pop();
+              localStorage.setItem(STORAGE_KEY + '_blob', blobId);
+              const newUrl = new URL(window.location.href);
+              newUrl.searchParams.set('id', blobId);
+              window.history.replaceState({}, '', newUrl);
+            }
+            setSyncUI('ok', 'متصل ومُزامن لحظياً مع الجروب');
+          } else {
+            setSyncUI('ok', 'يعمل محلياً على جهازك');
           }
-          setSyncUI('ok', 'متصل ومُزامن لحظياً مع الجروب');
         } else {
           localStorage.setItem(STORAGE_KEY + '_blob', blobId);
           await fetchRemoteState();
@@ -190,12 +204,11 @@
         setSyncUI('err', 'يعمل محلياً (تحقق من الاتصال للمزامنة)');
       }
 
-      // Poll every 4 seconds for live updates from group members
       setInterval(() => {
         if (blobId && document.visibilityState === 'visible') {
           fetchRemoteState(true);
         }
-      }, 4000);
+      }, 5000);
     }
 
     async function fetchRemoteState(silent = false) {
@@ -204,7 +217,7 @@
         const res = await fetch(`${API_URL}/${blobId}`, { headers: { 'Accept': 'application/json' } });
         if (res.ok) {
           const remote = await res.json();
-          if (remote && Array.isArray(remote.parts) && remote.parts.length === 30) {
+          if (isValidState(remote)) {
             if (JSON.stringify(remote) !== JSON.stringify(state)) {
               state = remote;
               localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
@@ -236,11 +249,20 @@
     }
 
     function render() {
-      document.getElementById('khatmahTitle').innerHTML = `<span>${escapeHtml(state.title)}</span><span class="text-xs bg-white/15 px-2 py-0.5 rounded-full font-sans font-normal">تعديل ✎</span>`;
+      const grid = document.getElementById('juzGrid');
+      if (!grid) return;
 
-      const completed = state.parts.filter(p => p.status === 'completed').length;
-      const reading = state.parts.filter(p => p.status === 'reading').length;
-      const available = 30 - completed - reading;
+      const parts = Array.isArray(state.parts) && state.parts.length === 30 ? state.parts : createDefaultState().parts;
+      state.parts = parts;
+
+      const titleEl = document.getElementById('khatmahTitle');
+      if (titleEl) {
+        titleEl.innerHTML = `<span>${escapeHtml(state.title || '📖 ختمة القرآن الكريم')}</span><span class="text-xs bg-white/15 px-2 py-0.5 rounded-full font-sans font-normal">تعديل ✎</span>`;
+      }
+
+      const completed = parts.filter(p => p.status === 'completed').length;
+      const reading = parts.filter(p => p.status === 'reading').length;
+      const available = Math.max(0, 30 - completed - reading);
       const pct = Math.round((completed / 30) * 100);
 
       document.getElementById('countAvailable').textContent = available;
@@ -249,10 +271,9 @@
       document.getElementById('progressText').textContent = `${completed} / 30 جزء (${pct}%)`;
       document.getElementById('progressBar').style.width = `${pct}%`;
 
-      const grid = document.getElementById('juzGrid');
       grid.innerHTML = '';
 
-      state.parts.forEach((part, idx) => {
+      parts.forEach((part, idx) => {
         if (currentFilter !== 'all' && part.status !== currentFilter) return;
 
         let cardStyle = 'bg-white border-slate-200 hover:border-emerald-400';
@@ -270,6 +291,7 @@
         }
 
         const card = document.createElement('button');
+        card.type = 'button';
         card.onclick = () => openJuzModal(idx);
         card.className = `juz-card border-2 rounded-2xl p-3 text-right flex flex-col justify-between min-h-[104px] ${cardStyle}`;
         card.innerHTML = `
@@ -291,7 +313,10 @@
       document.querySelectorAll('.filter-btn').forEach(btn => {
         btn.className = 'filter-btn bg-white text-slate-600 border border-slate-200 px-4 py-1.5 rounded-full text-sm font-semibold shrink-0';
       });
-      document.getElementById('filter-' + f).className = 'filter-btn bg-emerald-700 text-white px-4 py-1.5 rounded-full text-sm font-semibold shadow-sm shrink-0';
+      const activeBtn = document.getElementById('filter-' + f);
+      if (activeBtn) {
+        activeBtn.className = 'filter-btn bg-emerald-700 text-white px-4 py-1.5 rounded-full text-sm font-semibold shadow-sm shrink-0';
+      }
       render();
     }
 
@@ -483,6 +508,7 @@ ${window.location.href}`;
       }[m]));
     }
 
+    render();
     initCloudSync();
   </script>
 </body>
