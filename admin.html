@@ -4,215 +4,144 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>لوحة إدارة الختمة</title>
+<title>إدارة ختمة القرآن الكريم</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
-:root {
-  --green:#104b3b;
-  --gold:#c6a45c;
-  --cream:#f8f5ed;
-  --red:#b43d3d;
+body {
+    margin: 0;
+    background: #f8f5ed;
+    color: #173b30;
+    font-family: Tahoma, Arial, sans-serif;
 }
 
 * {
-  box-sizing:border-box;
-}
-
-body {
-  margin:0;
-  font-family:Tahoma,Arial,sans-serif;
-  background:var(--cream);
-  color:#173b30;
+    box-sizing: border-box;
 }
 
 header {
-  background:linear-gradient(135deg,#103f34,#197257);
-  color:white;
-  text-align:center;
-  padding:30px 15px;
-  border-bottom:4px solid var(--gold);
+    background: #104b3b;
+    color: #f3dca3;
+    text-align: center;
+    padding: 25px;
+    border-bottom: 4px solid #c6a45c;
 }
 
-header h1 {
-  margin:10px 0;
-  font-size:26px;
+main {
+    max-width: 1050px;
+    margin: auto;
+    padding: 18px;
 }
 
-header p {
-  color:#f3dca3;
-}
-
-.container {
-  max-width:1000px;
-  margin:auto;
-  padding:20px;
-}
-
-.panel {
-  background:white;
-  padding:25px;
-  border-radius:15px;
-  margin-bottom:20px;
-  box-shadow:0 4px 20px #00000010;
-}
-
-input {
-  display:block;
-  width:100%;
-  padding:14px;
-  margin:12px 0;
-  border:1px solid #ccc;
-  border-radius:9px;
-  font-size:16px;
-}
-
-button {
-  border:0;
-  border-radius:9px;
-  padding:13px 18px;
-  cursor:pointer;
-  font-family:inherit;
-  font-weight:bold;
-}
-
-button:disabled {
-  opacity:.5;
-  cursor:not-allowed;
-}
-
-button:focus-visible,
-input:focus-visible {
-  outline:3px solid var(--gold);
-  outline-offset:2px;
-}
-
-.primary {
-  background:var(--green);
-  color:white;
-}
-
-.danger {
-  background:var(--red);
-  color:white;
-}
-
-.secondary {
-  background:#e8ede8;
-  color:var(--green);
-}
-
-.full {
-  width:100%;
-}
-
-.stats {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:12px;
-  margin-bottom:20px;
-}
-
-.stat {
-  background:white;
-  padding:20px 10px;
-  border-radius:12px;
-  text-align:center;
-}
-
-.stat strong {
-  display:block;
-  font-size:30px;
-  color:var(--green);
-}
-
-.stat span {
-  font-size:13px;
-}
-
-.parts {
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:12px;
-}
-
-.part {
-  background:#f8faf7;
-  border:1px solid #e4e9e3;
-  padding:16px;
-  border-radius:12px;
-  min-width:0;
-}
-
-.part h3 {
-  margin:0 0 12px;
-}
-
-.part p {
-  overflow-wrap:anywhere;
-}
-
-.part button {
-  width:100%;
-}
-
-.message {
-  display:none;
-  padding:14px;
-  margin-bottom:20px;
-  border-radius:10px;
-  background:#e2f1e8;
-  line-height:1.8;
-}
-
-.message.error {
-  background:#ffe5e5;
-  color:#a02020;
+.box {
+    background: white;
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 17px;
+    box-shadow: 0 4px 18px #00000010;
 }
 
 .hidden {
-  display:none;
+    display: none;
 }
 
-.toolbar {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-  flex-wrap:wrap;
+input, select {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin: 9px 0;
+    border: 1px solid #cbd8ce;
+    border-radius: 8px;
+    font: inherit;
+}
+
+button {
+    border: 0;
+    border-radius: 8px;
+    background: #104b3b;
+    color: white;
+    padding: 12px;
+    cursor: pointer;
+    font: inherit;
+}
+
+button:disabled {
+    opacity: .5;
+}
+
+.danger {
+    background: #ad4141;
+}
+
+.gold {
+    background: #9b782f;
+}
+
+.light {
+    background: #e5eee7;
+    color: #104b3b;
+}
+
+.row {
+    display: flex;
+    gap: 9px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.row > * {
+    flex: 1;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0,1fr));
+    gap: 12px;
+}
+
+.card {
+    border: 1px solid #e3e7df;
+    padding: 14px;
+    border-radius: 12px;
+    min-width: 0;
+}
+
+.card p {
+    overflow-wrap: anywhere;
+}
+
+.card button {
+    width: 100%;
+    margin: 4px 0;
+}
+
+.msg {
+    padding: 14px;
+    background: #e4f3e9;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+.error {
+    background: #ffe7e7;
+    color: #a12a2a;
 }
 
 .warning {
-  background:#fff4db;
-  border:1px solid #e8c985;
-  padding:16px;
-  border-radius:10px;
-  line-height:1.9;
+    background: #fff3d6;
+    padding: 15px;
+    border-radius: 10px;
 }
 
-footer {
-  text-align:center;
-  padding:25px;
-  color:#777;
-}
+@media(max-width:700px) {
+    .grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
 
-@media(max-width:650px) {
-  .parts {
-    grid-template-columns:repeat(2,minmax(0,1fr));
-  }
-
-  .container {
-    padding:12px;
-  }
-
-  .panel {
-    padding:18px;
-  }
-
-  header h1 {
-    font-size:22px;
-  }
+    .row {
+        display: block;
+    }
 }
 </style>
 </head>
@@ -220,489 +149,564 @@ footer {
 <body>
 
 <header>
-  <div style="font-size:40px">🕌</div>
-  <h1>لوحة إدارة ختمة القرآن الكريم</h1>
-  <p>مسجد صلاح الدين الأيوبي</p>
+    <h1>🕌 لوحة إدارة الختمة</h1>
+    <p>مسجد صلاح الدين الأيوبي</p>
 </header>
 
-<main class="container">
+<main>
 
-  <div id="message" class="message" role="status" aria-live="polite"></div>
+    <div id="msg" class="msg hidden"
+         role="status" aria-live="polite"></div>
 
-  <!-- Login -->
+    <section id="login" class="box">
 
-  <section id="loginPanel" class="panel">
+        <h2>تسجيل دخول الأدمن</h2>
 
-    <h2>🔐 تسجيل دخول المسؤول</h2>
+        <form id="form">
 
-    <form id="loginForm">
+            <label>
+                البريد الإلكتروني
 
-      <label for="email">البريد الإلكتروني</label>
-      <input
-        id="email"
-        type="email"
-        autocomplete="username"
-        required>
+                <input
+                    id="email"
+                    type="email"
+                    required
+                    autocomplete="username">
+            </label>
 
-      <label for="password">كلمة المرور</label>
-      <input
-        id="password"
-        type="password"
-        autocomplete="current-password"
-        required>
+            <label>
+                كلمة المرور
 
-      <button type="submit" class="primary full" id="loginButton">
-        تسجيل الدخول
-      </button>
+                <input
+                    id="password"
+                    type="password"
+                    required
+                    autocomplete="current-password">
+            </label>
 
-    </form>
+            <button>دخول</button>
 
-  </section>
-
-  <!-- Dashboard -->
-
-  <div id="dashboard" class="hidden">
-
-    <section class="panel toolbar">
-
-      <div>
-        <h2>مرحبًا بك في لوحة الإدارة</h2>
-        <p id="adminEmail"></p>
-      </div>
-
-      <button type="button" class="secondary" id="logoutButton">
-        تسجيل الخروج
-      </button>
+        </form>
 
     </section>
 
-    <section class="stats">
+    <div id="dash" class="hidden">
 
-      <div class="stat">
-        <strong id="availableCount">0</strong>
-        <span>متاح</span>
-      </div>
+        <section class="box row">
 
-      <div class="stat">
-        <strong id="reservedCount">0</strong>
-        <span>محجوز</span>
-      </div>
+            <div>
+                <h2>إدارة الختمات</h2>
+                <p id="who"></p>
+            </div>
 
-      <div class="stat">
-        <strong id="completedCount">0</strong>
-        <span>مكتمل</span>
-      </div>
+            <button id="logout" class="light">
+                تسجيل الخروج
+            </button>
 
-    </section>
+        </section>
 
-    <section class="panel">
+        <section class="box">
 
-      <h2>🔄 بدء ختمة جديدة</h2>
+            <label>
+                الختمة الحالية
+                <select id="series"></select>
+            </label>
 
-      <div class="warning">
-        ⚠️ بدء ختمة جديدة سيؤدي إلى حذف جميع الحجوزات
-        وأسماء الحاجزين وحالات إتمام القراءة الحالية.
-        <br>
-        لا يمكن التراجع عن هذه العملية من لوحة الإدارة.
-      </div>
+            <p id="stats"></p>
+            <p id="total"></p>
 
-      <br>
+            <div class="row">
 
-      <button type="button" class="danger full" id="resetButton">
-        بدء ختمة جديدة وتصفير جميع الأجزاء
-      </button>
+                <button id="reload" class="light">
+                    تحديث
+                </button>
 
-    </section>
+                <button id="create" class="gold">
+                    ➕ فتح ختمة جديدة
+                </button>
 
-    <section class="panel">
+            </div>
 
-      <div class="toolbar">
-        <h2>📖 إدارة الأجزاء</h2>
+            <p class="warning">
+                فتح ختمة جديدة لا يلغي حجوزات الختمات السابقة.
+                الختمات القديمة تظل قابلة للقراءة والإتمام.
+            </p>
 
-        <button type="button" class="secondary" id="refreshButton">
-          تحديث البيانات
-        </button>
-      </div>
+        </section>
 
-      <div id="partsContainer" class="parts">
-        جاري التحميل...
-      </div>
+        <section class="box">
 
-    </section>
+            <h2>📖 حجز نيابة عن شخص</h2>
 
-  </div>
+            <div class="row">
+
+                <label>
+                    رقم الجزء
+                    <select id="partNum"></select>
+                </label>
+
+                <label>
+                    اسم الحاجز
+
+                    <input
+                        id="reader"
+                        maxlength="80"
+                        placeholder="اسم الشخص">
+                </label>
+
+            </div>
+
+            <button id="reserve">
+                حجز الجزء المحدد
+            </button>
+
+        </section>
+
+        <section class="box">
+
+            <h2>إدارة أجزاء الختمة</h2>
+
+            <div id="parts" class="grid"></div>
+
+        </section>
+
+    </div>
 
 </main>
 
-<footer>
-  لوحة إدارة ختمة القرآن الكريم
-</footer>
-
 <script>
 
-const SUPABASE_URL =
-  "https://cpgyzlbyjmmpkvatomyd.supabase.co";
-
-const SUPABASE_KEY =
-  "sb_publishable_bMykIr0-vsilkqNxhslKFQ_WuhWdhur";
-
-const ADMIN_UID =
-  "7532bc29-28d1-4443-aaaa-be6fe5d72ed9";
-
 const db = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY,
-  {
-    auth:{
-      persistSession:true,
-      autoRefreshToken:true
-    }
-  }
+    "https://cpgyzlbyjmmpkvatomyd.supabase.co",
+    "sb_publishable_bMykIr0-vsilkqNxhslKFQ_WuhWdhur"
 );
 
-let adminUser = null;
+const ADMIN =
+    "7532bc29-28d1-4443-aaaa-be6fe5d72ed9";
+
+let user = null;
+let series = [];
+let selected = null;
+let parts = [];
 let busy = false;
 
-const loginPanel = document.getElementById("loginPanel");
-const dashboard = document.getElementById("dashboard");
-const messageBox = document.getElementById("message");
-const partsContainer = document.getElementById("partsContainer");
+const $ = id => document.getElementById(id);
 
-function showMessage(text,error=false) {
-  messageBox.textContent = text;
-  messageBox.className = error ? "message error" : "message";
-  messageBox.style.display = "block";
+function msg(text, error = false) {
+
+    $("msg").textContent = text;
+
+    $("msg").className =
+        "msg" + (error ? " error" : "");
 }
 
-function hideMessage() {
-  messageBox.style.display = "none";
+function el(tag, text) {
+
+    const e = document.createElement(tag);
+
+    e.textContent = text;
+
+    return e;
 }
 
-function setBusy(value) {
-  busy = value;
+function lock(value) {
 
-  document.querySelectorAll("button").forEach(button=>{
-    button.disabled = value;
-  });
+    busy = value;
+
+    document.querySelectorAll("button").forEach(button => {
+        button.disabled = value;
+    });
 }
 
-function showLogin() {
-  adminUser = null;
-  dashboard.classList.add("hidden");
-  loginPanel.classList.remove("hidden");
+function loginView() {
+
+    user = null;
+
+    $("login").classList.remove("hidden");
+    $("dash").classList.add("hidden");
 }
 
-function showDashboard(user) {
-  adminUser = user;
+function dashView(currentUser) {
 
-  loginPanel.classList.add("hidden");
-  dashboard.classList.remove("hidden");
+    user = currentUser;
 
-  document.getElementById("adminEmail").textContent =
-    user.email || "";
+    $("login").classList.add("hidden");
+    $("dash").classList.remove("hidden");
+
+    $("who").textContent = currentUser.email || "";
 }
 
-async function checkSession() {
-  try {
-    const {data,error} = await db.auth.getUser();
+async function check() {
 
-    if(error || !data.user) {
-      showLogin();
-      return;
+    const { data } = await db.auth.getUser();
+
+    if (data?.user?.id === ADMIN) {
+
+        dashView(data.user);
+
+        await refresh();
+
+    } else {
+
+        loginView();
     }
-
-    if(data.user.id !== ADMIN_UID) {
-      showLogin();
-      return;
-    }
-
-    showDashboard(data.user);
-    await loadParts();
-
-  } catch(error) {
-    console.error(error);
-    showLogin();
-  }
 }
 
 /* LOGIN */
 
-document.getElementById("loginForm")
-  .addEventListener("submit",async event=>{
+$("form").onsubmit = async event => {
 
     event.preventDefault();
 
-    if(busy) return;
-
-    const email =
-      document.getElementById("email").value.trim();
-
-    const password =
-      document.getElementById("password").value;
-
-    setBusy(true);
-    hideMessage();
+    lock(true);
 
     try {
-      const {data,error} =
-        await db.auth.signInWithPassword({
-          email,
-          password
-        });
 
-      if(error) throw error;
+        const { data, error } =
+            await db.auth.signInWithPassword({
+                email: $("email").value.trim(),
+                password: $("password").value
+            });
 
-      if(!data.user || data.user.id !== ADMIN_UID) {
-        await db.auth.signOut();
-        throw new Error("Not authorized");
-      }
+        if (error) throw error;
 
-      document.getElementById("password").value = "";
+        if (data.user?.id !== ADMIN) {
 
-      showDashboard(data.user);
-      await loadParts();
+            await db.auth.signOut();
 
-    } catch(error) {
-      console.error(error);
-      showLogin();
-      showMessage(
-        "تعذر تسجيل الدخول. تأكد من بيانات حساب المسؤول.",
-        true
-      );
+            throw Error("الحساب ليس حساب الأدمن");
+        }
+
+        dashView(data.user);
+
+        $("password").value = "";
+
+        await refresh();
+
+    } catch (error) {
+
+        loginView();
+
+        msg(
+            "تعذر الدخول: " + error.message,
+            true
+        );
 
     } finally {
-      setBusy(false);
+
+        lock(false);
     }
-  });
+};
 
 /* LOGOUT */
 
-document.getElementById("logoutButton")
-  .addEventListener("click",async()=>{
+$("logout").onclick = async () => {
 
-    if(busy) return;
+    await db.auth.signOut();
 
-    setBusy(true);
+    loginView();
+};
 
-    try {
-      const {error} = await db.auth.signOut();
-      if(error) throw error;
+/* LOAD SERIES */
 
-      showLogin();
-      showMessage("تم تسجيل الخروج بنجاح.");
+async function refresh() {
 
-    } catch(error) {
-      console.error(error);
-      showMessage("تعذر تسجيل الخروج.",true);
+    const { data, error } =
+        await db.rpc("get_khatmah_stats_v2");
 
-    } finally {
-      setBusy(false);
+    if (error) {
+
+        msg(
+            "خطأ تحميل الختمات: " + error.message,
+            true
+        );
+
+        return;
     }
-  });
+
+    series = data || [];
+
+    selected =
+        series.find(
+            x => x.khatmah_id === selected
+        )?.khatmah_id
+        ||
+        series.at(-1)?.khatmah_id;
+
+    $("series").replaceChildren();
+
+    series.forEach(s => {
+
+        const option =
+            el("option", "الختمة رقم " + s.khatmah_number);
+
+        option.value = s.khatmah_id;
+
+        $("series").append(option);
+    });
+
+    $("series").value = selected || "";
+
+    $("total").textContent =
+        "🏆 إجمالي الختمات المكتملة: " +
+        series.filter(s => s.is_completed).length;
+
+    await load();
+}
 
 /* LOAD PARTS */
 
-async function loadParts() {
-  if(!adminUser) return;
+async function load() {
 
-  const {data,error} = await db
-    .from("khatmah_parts")
-    .select("part_number,reader_name,status")
-    .order("part_number");
+    if (!selected) return;
 
-  if(error) {
-    console.error(error);
-    showMessage("تعذر تحميل بيانات الأجزاء.",true);
-    return;
-  }
-
-  if(!data || data.length !== 30) {
-    showMessage("عدد الأجزاء غير صحيح. راجع قاعدة البيانات.",true);
-    return;
-  }
-
-  renderStats(data);
-  renderParts(data);
-}
-
-function renderStats(parts) {
-  document.getElementById("availableCount").textContent =
-    parts.filter(p=>p.status==="available").length;
-
-  document.getElementById("reservedCount").textContent =
-    parts.filter(p=>p.status==="reserved").length;
-
-  document.getElementById("completedCount").textContent =
-    parts.filter(p=>p.status==="completed").length;
-}
-
-function renderParts(parts) {
-  partsContainer.replaceChildren();
-
-  parts.forEach(part=>{
-
-    const card = document.createElement("article");
-    card.className = "part";
-
-    const title = document.createElement("h3");
-    title.textContent = "الجزء " + part.part_number;
-    card.appendChild(title);
-
-    const status = document.createElement("p");
-
-    const labels = {
-      available:"🟢 متاح",
-      reserved:"⏳ جاري القراءة",
-      completed:"✅ مكتمل"
-    };
-
-    status.textContent = labels[part.status] || "غير معروف";
-    card.appendChild(status);
-
-    if(part.reader_name) {
-      const reader = document.createElement("p");
-      reader.textContent = "👤 " + part.reader_name;
-      card.appendChild(reader);
-    }
-
-    if(part.status === "reserved") {
-      const cancelButton = document.createElement("button");
-
-      cancelButton.type = "button";
-      cancelButton.className = "danger";
-      cancelButton.textContent = "إلغاء الحجز";
-      cancelButton.disabled = busy;
-
-      cancelButton.addEventListener("click",()=>{
-        cancelReservation(part.part_number);
-      });
-
-      card.appendChild(cancelButton);
-    }
-
-    partsContainer.appendChild(card);
-  });
-}
-
-/* CANCEL RESERVATION */
-
-async function cancelReservation(partNumber) {
-  if(busy || !adminUser) return;
-
-  const confirmed = confirm(
-    "هل تريد إلغاء حجز الجزء " + partNumber + "؟"
-  );
-
-  if(!confirmed) return;
-
-  setBusy(true);
-  hideMessage();
-
-  try {
-    const {data,error} = await db.rpc(
-      "admin_cancel_part",
-      {p_part_number:partNumber}
+    const { data, error } = await db.rpc(
+        "admin_get_parts_v2",
+        { p_khatmah_id: selected }
     );
 
-    if(error) throw error;
+    if (error) {
 
-    if(data !== true) {
-      showMessage(
-        "لم يتم إلغاء الحجز. ربما تغيرت حالة الجزء.",
-        true
-      );
-    } else {
-      showMessage("✅ تم إلغاء الحجز بنجاح.");
+        msg(
+            "خطأ تحميل الأجزاء: " + error.message,
+            true
+        );
+
+        return;
     }
 
-    await loadParts();
+    parts = data || [];
 
-  } catch(error) {
-    console.error(error);
-    showMessage("حدث خطأ أثناء إلغاء الحجز.",true);
+    $("stats").textContent =
+        "المتاح: " +
+        parts.filter(x => x.status === "available").length +
+        " | المحجوز: " +
+        parts.filter(x => x.status === "reserved").length +
+        " | المكتمل: " +
+        parts.filter(x => x.status === "completed").length;
 
-  } finally {
-    setBusy(false);
-  }
+    $("partNum").replaceChildren();
+
+    parts
+        .filter(p => p.status === "available")
+        .forEach(p => {
+
+            const option =
+                el("option", "الجزء " + p.part_number);
+
+            option.value = p.part_number;
+
+            $("partNum").append(option);
+        });
+
+    render();
 }
 
-/* RESET KHATMAH */
+/* RENDER PARTS */
 
-document.getElementById("resetButton")
-  .addEventListener("click",async()=>{
+function render() {
 
-    if(busy || !adminUser) return;
+    $("parts").replaceChildren();
 
-    const confirmed = confirm(
-      "تحذير!\n\n" +
-      "سيتم تصفير جميع الأجزاء الثلاثين وحذف الحجوزات الحالية.\n\n" +
-      "هل أنت متأكد من بدء ختمة جديدة؟"
-    );
+    parts.forEach(p => {
 
-    if(!confirmed) return;
+        const card = el("article", "");
 
-    const confirmation = prompt(
-      "للتأكيد النهائي، اكتب كلمة:\nتصفير"
-    );
+        card.className = "card";
 
-    if(confirmation !== "تصفير") {
-      showMessage("تم إلغاء عملية التصفير.");
-      return;
+        card.append(
+            el("h3", "الجزء " + p.part_number),
+            el(
+                "p",
+                p.status === "available"
+                    ? "🟢 متاح"
+                    : p.status === "reserved"
+                    ? "⏳ محجوز"
+                    : "✅ مكتمل"
+            )
+        );
+
+        if (p.reader_name) {
+
+            card.append(
+                el("p", "👤 " + p.reader_name)
+            );
+        }
+
+        if (p.status === "reserved") {
+
+            const complete =
+                el("button", "✅ أتممت القراءة");
+
+            complete.className = "gold";
+            complete.disabled = busy;
+
+            complete.onclick = () =>
+                operate(
+                    "admin_complete_part_v2",
+                    p.part_number,
+                    "تأكيد إتمام قراءة الجزء؟"
+                );
+
+            const cancel =
+                el("button", "إلغاء الحجز");
+
+            cancel.className = "danger";
+            cancel.disabled = busy;
+
+            cancel.onclick = () =>
+                operate(
+                    "admin_cancel_part_v2",
+                    p.part_number,
+                    "تأكيد إلغاء حجز الجزء؟"
+                );
+
+            card.append(complete, cancel);
+        }
+
+        $("parts").append(card);
+    });
+}
+
+/* ADMIN OPERATIONS */
+
+async function operate(
+    functionName,
+    number,
+    question,
+    name
+) {
+
+    if (busy) return;
+
+    if (question && !confirm(question + " " + number)) {
+        return;
     }
 
-    setBusy(true);
-    hideMessage();
+    lock(true);
 
     try {
-      const {data,error} = await db.rpc(
-        "admin_reset_khatmah"
-      );
 
-      if(error) throw error;
+        const args = {
+            p_khatmah_id: selected,
+            p_part_number: number
+        };
 
-      if(data !== true) {
-        throw new Error("Reset failed");
-      }
+        if (name) {
+            args.p_reader_name = name;
+        }
 
-      showMessage(
-        "✅ تم بدء ختمة جديدة بنجاح. جميع الأجزاء متاحة الآن."
-      );
+        const { data, error } =
+            await db.rpc(functionName, args);
 
-      await loadParts();
+        if (error) throw error;
 
-    } catch(error) {
-      console.error(error);
-      showMessage(
-        "حدث خطأ أثناء تصفير الختمة.",
-        true
-      );
+        msg(
+            data === true
+                ? "✅ تمت العملية بنجاح."
+                : "لم تتم العملية، ربما تغيرت حالة الجزء.",
+            data !== true
+        );
+
+        await refresh();
+
+    } catch (error) {
+
+        msg(
+            "خطأ: " + error.message,
+            true
+        );
 
     } finally {
-      setBusy(false);
+
+        lock(false);
     }
-  });
+}
+
+/* ADMIN RESERVE */
+
+$("reserve").onclick = async () => {
+
+    const name = $("reader").value.trim();
+
+    const number = Number($("partNum").value);
+
+    if (name.length < 2 || name.length > 80 || !number) {
+
+        msg(
+            "اختار جزء متاح واكتب اسمًا من حرفين إلى 80 حرفًا.",
+            true
+        );
+
+        return;
+    }
+
+    await operate(
+        "admin_reserve_part_v2",
+        number,
+        "هل تريد الحجز باسم " + name + " للجزء",
+        name
+    );
+};
+
+/* CREATE NEW KHATMAH */
+
+$("create").onclick = async () => {
+
+    if (busy) return;
+
+    if (!confirm(
+        "فتح ختمة جديدة من 30 جزءًا؟\n" +
+        "الختمات السابقة لن تتغير."
+    )) {
+        return;
+    }
+
+    lock(true);
+
+    try {
+
+        const { data, error } =
+            await db.rpc("admin_create_khatmah_v2");
+
+        if (error) throw error;
+
+        selected = null;
+
+        await refresh();
+
+        msg("✅ تم فتح الختمة رقم " + data);
+
+    } catch (error) {
+
+        msg(
+            "تعذر فتح الختمة: " + error.message,
+            true
+        );
+
+    } finally {
+
+        lock(false);
+    }
+};
+
+/* CHANGE SERIES */
+
+$("series").onchange = async () => {
+
+    selected = Number($("series").value);
+
+    await load();
+};
 
 /* REFRESH */
 
-document.getElementById("refreshButton")
-  .addEventListener("click",async()=>{
-
-    if(busy) return;
-
-    setBusy(true);
-
-    try {
-      await loadParts();
-    } finally {
-      setBusy(false);
-    }
-  });
+$("reload").onclick = refresh;
 
 /* START */
 
-checkSession();
+check();
 
 </script>
-
 </body>
 </html>
