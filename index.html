@@ -14,6 +14,7 @@
     --green: #104b3b;
     --gold: #c6a45c;
     --cream: #f8f5ed;
+    --text: #183d30;
 }
 
 * {
@@ -23,7 +24,7 @@
 body {
     margin: 0;
     background: var(--cream);
-    color: #183d30;
+    color: var(--text);
     font-family: Tahoma, Arial, sans-serif;
 }
 
@@ -53,7 +54,7 @@ header h2 {
     border-radius: 14px;
     max-width: 1000px;
     margin: auto;
-    font-family: Georgia, serif;
+    font-family: Tahoma, Arial, sans-serif;
 }
 
 .dedication div + div {
@@ -77,7 +78,7 @@ main {
 
 .stats {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 10px;
     text-align: center;
 }
@@ -144,7 +145,7 @@ label {
 
 .btn:disabled {
     opacity: .5;
-    cursor: wait;
+    cursor: not-allowed;
 }
 
 .btn.alt {
@@ -158,6 +159,13 @@ label {
 .btn.light {
     background: #e6efe8;
     color: #144d38;
+}
+
+.btn:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 2px;
 }
 
 .active {
@@ -193,7 +201,6 @@ label {
 
 .card p {
     font-size: 13px;
-    overflow-wrap: anywhere;
 }
 
 .card button {
@@ -221,6 +228,14 @@ label {
     display: none;
 }
 
+.empty {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 30px;
+    background: white;
+    border-radius: 14px;
+}
+
 footer {
     text-align: center;
     padding: 22px;
@@ -229,7 +244,7 @@ footer {
 
 @media(max-width:800px) {
     .grid {
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 }
 
@@ -255,6 +270,11 @@ footer {
         font-size: 12px;
         padding: 10px 3px;
     }
+
+    .dedication {
+        font-size: 17px;
+        padding: 14px 10px;
+    }
 }
 </style>
 </head>
@@ -268,21 +288,28 @@ footer {
     <h2>مسجد صلاح الدين الأيوبي</h2>
 
     <div class="dedication">
-        <div>قياما ببعض حق أخينا م محمد سعيد رحمة الله عليه</div>
+        <div>قياما ببعض حق أخينا م محمد سعيد رحمه الله علينا</div>
         <div>هذه بخلاف الختمات الموزعة بالمسجد</div>
-        <div>{الدعاء بعد صلاة العشاء}</div>
+        <div>والدعاء بعد صلاة العشاء</div>
     </div>
 </header>
 
 <main>
 
-    <div id="message" class="msg hidden"
-         role="status" aria-live="polite"></div>
+    <div
+        id="message"
+        class="msg hidden"
+        role="status"
+        aria-live="polite">
+    </div>
 
     <section class="box">
 
         <label for="series">اختر الختمة</label>
-        <select id="series"></select>
+
+        <select id="series">
+            <option>جاري تحميل الختمات...</option>
+        </select>
 
         <p id="seriesNote" class="muted"></p>
 
@@ -314,17 +341,23 @@ footer {
             <div id="fill" class="fill"></div>
         </div>
 
-        <p id="progress" class="muted"
-           style="text-align:center"></p>
+        <p
+            id="progress"
+            class="muted"
+            style="text-align:center">
+        </p>
 
     </section>
 
     <section class="box">
 
-        <label for="readerName">اسمك في الختمة</label>
+        <label for="readerName">
+            اسمك في الختمة
+        </label>
 
         <input
             id="readerName"
+            type="text"
             maxlength="80"
             placeholder="اكتب اسمك هنا">
 
@@ -335,26 +368,44 @@ footer {
 
     </section>
 
-    <nav class="tabs">
+    <nav class="tabs" aria-label="أقسام الختمة">
 
-        <button class="btn active" data-tab="all">
+        <button
+            type="button"
+            class="btn active"
+            data-tab="all">
             كل الأجزاء
         </button>
 
-        <button class="btn light" data-tab="mine">
+        <button
+            type="button"
+            class="btn light"
+            data-tab="mine">
             حجوزاتي
         </button>
 
-        <button class="btn light" data-tab="completed">
+        <button
+            type="button"
+            class="btn light"
+            data-tab="completed">
             المكتملة
         </button>
 
     </nav>
 
-    <section id="parts" class="grid"
-             aria-live="polite"></section>
+    <section
+        id="parts"
+        class="grid"
+        aria-live="polite">
+
+        <div class="empty">
+            جاري تحميل أجزاء الختمة...
+        </div>
+
+    </section>
 
     <button
+        type="button"
         id="share"
         class="btn"
         style="width:100%;margin-top:20px;background:#178b52">
@@ -388,10 +439,12 @@ let user = null;
 let series = [];
 let selected = null;
 let parts = [];
-let tab = "all";
+let currentTab = "all";
 let busy = false;
 
 const $ = id => document.getElementById(id);
+
+/* LOCAL NAME */
 
 try {
     const saved = localStorage.getItem("khatmah_name");
@@ -403,23 +456,34 @@ try {
     console.warn("Local storage unavailable");
 }
 
-/* MESSAGES */
-
-function msg(text, error = false) {
-    $("message").textContent = text;
-    $("message").className =
-        "msg" + (error ? " error" : "");
+function saveName(name) {
+    try {
+        localStorage.setItem("khatmah_name", name);
+    } catch (error) {
+        console.warn("Could not save name");
+    }
 }
 
-function el(tag, text, cls) {
+/* MESSAGES */
+
+function showMessage(text, isError = false) {
+    $("message").textContent = text;
+
+    $("message").className =
+        "msg" + (isError ? " error" : "");
+}
+
+/* ELEMENT HELPER */
+
+function createElement(tag, text, className) {
     const element = document.createElement(tag);
 
     if (text !== undefined) {
         element.textContent = text;
     }
 
-    if (cls) {
-        element.className = cls;
+    if (className) {
+        element.className = className;
     }
 
     return element;
@@ -427,20 +491,22 @@ function el(tag, text, cls) {
 
 /* AUTHENTICATION */
 
-async function start() {
+async function initialize() {
     try {
-        let { data, error } = await db.auth.getSession();
+        const { data, error } =
+            await db.auth.getSession();
 
         if (error) throw error;
 
-        if (!data.session) {
-            const result = await db.auth.signInAnonymously();
+        if (data.session?.user) {
+            user = data.session.user;
+        } else {
+            const result =
+                await db.auth.signInAnonymously();
 
             if (result.error) throw result.error;
 
             user = result.data.user;
-        } else {
-            user = data.session.user;
         }
 
         await refreshSeries();
@@ -448,200 +514,259 @@ async function start() {
     } catch (error) {
         console.error(error);
 
-        msg(
-            "تعذر الاتصال، جرّب تحديث الصفحة.",
+        showMessage(
+            "تعذر الاتصال بـ Supabase. حاول تحديث الصفحة.",
             true
         );
     }
 }
 
-/* LOAD SERIES */
+/* LOAD KHATMAHS */
 
 async function refreshSeries() {
+    try {
+        const { data, error } =
+            await db.rpc("get_khatmah_stats_v2");
 
-    const { data, error } =
-        await db.rpc("get_khatmah_stats_v2");
+        if (error) throw error;
 
-    if (error) {
-        msg(
+        series = data || [];
+
+        if (!series.length) {
+            showMessage("لا توجد ختمات متاحة حاليًا.", true);
+            return;
+        }
+
+        const oldSelected = selected;
+
+        const requestedNumber =
+            new URLSearchParams(location.search).get("k");
+
+        selected =
+            series.find(
+                s => String(s.khatmah_number) === requestedNumber
+            )?.khatmah_id
+            ||
+            series.find(
+                s => s.khatmah_id === oldSelected
+            )?.khatmah_id
+            ||
+            series[series.length - 1].khatmah_id;
+
+        $("series").replaceChildren();
+
+        series.forEach(s => {
+            const option = createElement(
+                "option",
+                "الختمة رقم " + s.khatmah_number +
+                (s.is_completed ? " (مكتملة)" : "")
+            );
+
+            option.value = s.khatmah_id;
+
+            $("series").append(option);
+        });
+
+        $("series").value = selected;
+
+        $("doneAll").textContent =
+            series.filter(s => s.is_completed).length;
+
+        await loadParts();
+
+    } catch (error) {
+        console.error(error);
+
+        showMessage(
             "تعذر تحميل الختمات: " + error.message,
             true
         );
-        return;
     }
-
-    series = data || [];
-
-    if (!series.length) {
-        msg("لا توجد ختمات متاحة.", true);
-        return;
-    }
-
-    const old = selected;
-
-    const q =
-        new URLSearchParams(location.search).get("k");
-
-    selected =
-        series.find(
-            x => String(x.khatmah_number) === q
-        )?.khatmah_id
-        ||
-        series.find(
-            x => x.khatmah_id === old
-        )?.khatmah_id
-        ||
-        series[series.length - 1].khatmah_id;
-
-    $("series").replaceChildren();
-
-    series.forEach(s => {
-        const option = el(
-            "option",
-            "الختمة رقم " + s.khatmah_number +
-            (s.is_completed ? " (مكتملة)" : "")
-        );
-
-        option.value = s.khatmah_id;
-
-        $("series").append(option);
-    });
-
-    $("series").value = selected;
-
-    $("doneAll").textContent =
-        series.filter(x => x.is_completed).length;
-
-    await load();
 }
 
 /* LOAD PARTS */
 
-async function load() {
+async function loadParts() {
 
     if (!selected || busy) return;
 
-    const { data, error } = await db.rpc(
-        "get_khatmah_parts_v2",
-        { p_khatmah_id: selected }
-    );
+    try {
+        const { data, error } = await db.rpc(
+            "get_khatmah_parts_v2",
+            {
+                p_khatmah_id: selected
+            }
+        );
 
-    if (error) {
-        msg(
+        if (error) throw error;
+
+        parts = data || [];
+
+        if (parts.length !== 30) {
+            showMessage(
+                "عدد أجزاء الختمة غير مكتمل. راجع إعدادات قاعدة البيانات.",
+                true
+            );
+            return;
+        }
+
+        renderStats();
+        renderParts();
+
+    } catch (error) {
+        console.error(error);
+
+        showMessage(
             "تعذر تحميل الأجزاء: " + error.message,
             true
         );
-        return;
     }
+}
 
-    parts = data || [];
+/* STATISTICS */
 
-    const s =
-        series.find(x => x.khatmah_id === selected);
+function renderStats() {
 
-    $("available").textContent =
+    const available =
         parts.filter(p => p.status === "available").length;
 
-    $("reserved").textContent =
+    const reserved =
         parts.filter(p => p.status === "reserved").length;
 
-    const done =
+    const completed =
         parts.filter(p => p.status === "completed").length;
 
-    $("completed").textContent = done;
+    $("available").textContent = available;
+    $("reserved").textContent = reserved;
+    $("completed").textContent = completed;
 
-    $("fill").style.width = (done / 30 * 100) + "%";
+    const percentage = Math.round(
+        completed / 30 * 100
+    );
+
+    $("fill").style.width = percentage + "%";
 
     $("progress").textContent =
-        done + " من 30 جزءًا";
+        completed + " من 30 جزءًا (" + percentage + "%)";
+
+    const currentSeries =
+        series.find(s => s.khatmah_id === selected);
 
     $("seriesNote").textContent =
-        s?.is_completed
+        currentSeries?.is_completed
             ? "الحمد لله، اكتملت هذه الختمة."
-            : "يمكنك متابعة الختمات الأخرى من القائمة.";
-
-    render();
+            : "يمكنك اختيار أي ختمة ومتابعة أجزائها.";
 }
 
 /* RENDER PARTS */
 
-function render() {
+function renderParts() {
 
     $("parts").replaceChildren();
 
-    const filtered = parts.filter(p =>
-        tab === "all" ||
-        (tab === "mine" && p.is_mine) ||
-        (tab === "completed" && p.status === "completed")
-    );
+    let filtered = parts;
+
+    if (currentTab === "mine") {
+        filtered = parts.filter(p => p.is_mine === true);
+    }
+
+    if (currentTab === "completed") {
+        filtered = parts.filter(
+            p => p.status === "completed"
+        );
+    }
 
     if (!filtered.length) {
         $("parts").append(
-            el("div", "لا توجد أجزاء في هذا القسم.", "box")
+            createElement(
+                "div",
+                "لا توجد أجزاء في هذا القسم حاليًا.",
+                "empty"
+            )
         );
         return;
     }
 
-    filtered.forEach(p => {
+    filtered.forEach(part => {
 
-        const card =
-            el("article", undefined, "card " + p.status);
+        const card = createElement(
+            "article",
+            undefined,
+            "card " + part.status
+        );
 
         card.append(
-            el("h3", "الجزء " + p.part_number),
-            el(
-                "p",
-                p.status === "available"
-                    ? "🟢 متاح"
-                    : p.status === "reserved"
-                    ? "⏳ جاري القراءة"
-                    : "✅ تمت القراءة"
+            createElement(
+                "h3",
+                "الجزء " + part.part_number
             )
         );
 
-        
-        }
+        const statusLabels = {
+            available: "🟢 متاح للحجز",
+            reserved: "⏳ جاري القراءة",
+            completed: "✅ تمت القراءة"
+        };
 
-        if (p.status === "available") {
+        card.append(
+            createElement(
+                "p",
+                statusLabels[part.status] || "غير معروف"
+            )
+        );
 
-            const button =
-                el("button", "حجز الجزء", "btn");
+        // أسماء الحاجزين لا تظهر للمشاركين.
 
-            button.disabled = busy;
+        if (part.status === "available") {
 
-            button.onclick =
-                () => reserve(p.part_number);
+            const button = createElement(
+                "button",
+                "حجز الجزء",
+                "btn"
+            );
+
+            button.type = "button";
+            button.disabled = busy || !user;
+
+            button.addEventListener("click", () => {
+                reservePart(part.part_number);
+            });
 
             card.append(button);
         }
 
-        if (p.status === "reserved" && p.is_mine) {
+        if (
+            part.status === "reserved" &&
+            part.is_mine === true
+        ) {
 
-            const complete =
-                el("button", "✅ أتممت القراءة", "btn alt");
+            const completeButton = createElement(
+                "button",
+                "✅ أتممت القراءة",
+                "btn alt"
+            );
 
-            complete.disabled = busy;
+            completeButton.type = "button";
+            completeButton.disabled = busy;
 
-            complete.onclick = () =>
-                act(
-                    "complete_part_v2",
-                    p.part_number,
-                    true
-                );
+            completeButton.addEventListener("click", () => {
+                completePart(part.part_number);
+            });
 
-            const cancel =
-                el("button", "إلغاء الحجز", "btn danger");
+            const cancelButton = createElement(
+                "button",
+                "إلغاء الحجز",
+                "btn danger"
+            );
 
-            cancel.disabled = busy;
+            cancelButton.type = "button";
+            cancelButton.disabled = busy;
 
-            cancel.onclick = () =>
-                act(
-                    "cancel_part_v2",
-                    p.part_number,
-                    true
-                );
+            cancelButton.addEventListener("click", () => {
+                cancelPart(part.part_number);
+            });
 
-            card.append(complete, cancel);
+            card.append(completeButton, cancelButton);
         }
 
         $("parts").append(card);
@@ -650,152 +775,176 @@ function render() {
 
 /* RESERVE PART */
 
-async function reserve(number) {
+async function reservePart(partNumber) {
 
     const name = $("readerName").value.trim();
 
     if (name.length < 2 || name.length > 80) {
-        msg(
-            "اكتب اسمك من حرفين إلى 80 حرفًا.",
+        showMessage(
+            "من فضلك اكتب اسمك من حرفين إلى 80 حرفًا.",
             true
         );
+
+        $("readerName").focus();
         return;
     }
 
-    try {
-        localStorage.setItem("khatmah_name", name);
-    } catch (error) {
-        console.warn("Could not save name");
-    }
+    saveName(name);
 
-    await act(
+    await runOperation(
         "reserve_part_v2",
-        number,
-        false,
+        partNumber,
         name
     );
 }
 
-/* DATABASE OPERATIONS */
+/* COMPLETE PART */
 
-async function act(functionName, number, confirmFirst, name) {
+async function completePart(partNumber) {
 
-    if (busy) return;
-
-    if (confirmFirst) {
-        const question =
-            functionName === "complete_part_v2"
-                ? "هل أتممت قراءة الجزء " + number + "؟"
-                : "هل تريد إلغاء حجز الجزء " + number + "؟";
-
-        if (!confirm(question)) return;
+    if (!confirm(
+        "هل أتممت قراءة الجزء " + partNumber + "؟"
+    )) {
+        return;
     }
 
+    await runOperation(
+        "complete_part_v2",
+        partNumber
+    );
+}
+
+/* CANCEL PART */
+
+async function cancelPart(partNumber) {
+
+    if (!confirm(
+        "هل تريد إلغاء حجز الجزء " + partNumber + "؟"
+    )) {
+        return;
+    }
+
+    await runOperation(
+        "cancel_part_v2",
+        partNumber
+    );
+}
+
+/* DATABASE OPERATION */
+
+async function runOperation(functionName, partNumber, readerName) {
+
+    if (busy || !user) return;
+
     busy = true;
-    render();
+    renderParts();
 
     try {
-
-        const args = {
+        const parameters = {
             p_khatmah_id: selected,
-            p_part_number: number
+            p_part_number: partNumber
         };
 
-        if (name) {
-            args.p_reader_name = name;
+        if (readerName !== undefined) {
+            parameters.p_reader_name = readerName;
         }
 
-        const { data, error } =
-            await db.rpc(functionName, args);
+        const { data, error } = await db.rpc(
+            functionName,
+            parameters
+        );
 
         if (error) throw error;
 
-        msg(
-            data === true
-                ? "✅ تمت العملية بنجاح."
-                : "الجزء اتغيرت حالته، هنحدّث البيانات.",
-            data !== true
-        );
+        if (data === true) {
+            showMessage("✅ تمت العملية بنجاح.");
+        } else {
+            showMessage(
+                "لم تتم العملية. ربما تغيرت حالة الجزء.",
+                true
+            );
+        }
 
     } catch (error) {
-
         console.error(error);
 
-        msg(
-            "العملية لم تتم: " + error.message,
+        showMessage(
+            "حدث خطأ: " + error.message,
             true
         );
 
     } finally {
-
         busy = false;
-
         await refreshSeries();
     }
 }
 
-/* CHANGE SERIES */
+/* CHANGE KHATMAH */
 
-$("series").onchange = async () => {
+$("series").addEventListener("change", async () => {
     selected = Number($("series").value);
-    await load();
-};
+    await loadParts();
+});
 
 /* TABS */
 
 document.querySelectorAll("[data-tab]").forEach(button => {
 
-    button.onclick = () => {
+    button.addEventListener("click", () => {
 
-        tab = button.dataset.tab;
+        currentTab = button.dataset.tab;
 
-        document.querySelectorAll("[data-tab]").forEach(x => {
-            x.className = "btn light";
+        document.querySelectorAll("[data-tab]").forEach(tab => {
+            tab.className = "btn light";
         });
 
         button.className = "btn active";
 
-        render();
-    };
+        renderParts();
+    });
 });
 
 /* WHATSAPP SHARING */
 
-$("share").onclick = () => {
+$("share").addEventListener("click", () => {
 
-    const s =
-        series.find(x => x.khatmah_id === selected);
+    const currentSeries =
+        series.find(s => s.khatmah_id === selected);
 
-    if (!s) return;
+    if (!currentSeries) return;
 
     const link =
         location.origin +
         location.pathname +
         "?k=" +
-        s.khatmah_number;
+        currentSeries.khatmah_number;
+
+    const text =
+        "🕌 ختمة القرآن الكريم\n" +
+        "مسجد صلاح الدين الأيوبي\n\n" +
+        "شارك معنا في ختمة القرآن الكريم:\n" +
+        link;
 
     window.open(
-        "https://wa.me/?text=" +
-        encodeURIComponent(
-            "🕌 ختمة القرآن الكريم - مسجد صلاح الدين الأيوبي\n" +
-            link
-        ),
+        "https://wa.me/?text=" + encodeURIComponent(text),
         "_blank",
         "noopener,noreferrer"
     );
-};
+});
 
 /* AUTO REFRESH */
 
 setInterval(() => {
+
     if (user && !busy && !document.hidden) {
         refreshSeries();
     }
+
 }, 12000);
 
 /* START */
 
-start();
+initialize();
 
 </script>
 </body>
