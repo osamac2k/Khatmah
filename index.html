@@ -10,1223 +10,753 @@
 
 <style>
 :root {
-  --green:#104b3b;
-  --green2:#17664f;
-  --gold:#c6a45c;
-  --cream:#f8f5ed;
-  --text:#173b30;
-  --muted:#718078;
-  --white:#fff;
-  --border:#e8e8df;
-  --red:#a43c3c;
+    --green: #104b3b;
+    --gold: #c6a45c;
+    --cream: #f8f5ed;
 }
 
 * {
-  box-sizing:border-box;
+    box-sizing: border-box;
 }
 
 body {
-  margin:0;
-  background:var(--cream);
-  color:var(--text);
-  font-family:Tahoma,Arial,sans-serif;
+    margin: 0;
+    background: var(--cream);
+    color: #183d30;
+    font-family: Tahoma, Arial, sans-serif;
 }
 
-button,input {
-  font:inherit;
+header {
+    background: linear-gradient(120deg, #103f34, #197257);
+    border-bottom: 5px solid var(--gold);
+    color: white;
+    text-align: center;
+    padding: 32px 15px;
 }
 
-button {
-  cursor:pointer;
-  transition:background .2s,transform .2s;
+header h1 {
+    margin: 8px 0;
 }
 
-button:active {
-  transform:scale(.98);
+header h2 {
+    color: #f4d9a0;
+    font-weight: 400;
 }
-
-button:disabled {
-  opacity:.55;
-  cursor:not-allowed;
-}
-
-button:focus-visible,
-input:focus-visible {
-  outline:3px solid var(--gold);
-  outline-offset:2px;
-}
-
-/* =========================
-   HEADER
-========================= */
-
-.hero {
-  background:linear-gradient(135deg,#103f34,#197257);
-  color:white;
-  text-align:center;
-  padding:42px 18px 46px;
-  border-bottom:5px solid var(--gold);
-  position:relative;
-  overflow:hidden;
-}
-
-.hero:before {
-  content:"";
-  position:absolute;
-  inset:0;
-  background:
-    radial-gradient(circle at 15% 15%,#ffffff12,transparent 35%),
-    radial-gradient(circle at 85% 80%,#d6b76b18,transparent 40%);
-  pointer-events:none;
-}
-
-.hero-content {
-  position:relative;
-  max-width:900px;
-  margin:auto;
-}
-
-.mosque {
-  font-size:48px;
-}
-
-.hero h1 {
-  font-size:34px;
-  margin:12px 0;
-}
-
-.hero h2 {
-  font-size:21px;
-  font-weight:normal;
-  color:#f0d99c;
-  margin:12px 0 20px;
-}
-
-.gold-line {
-  width:90px;
-  height:2px;
-  background:var(--gold);
-  margin:20px auto;
-}
-
-/* =========================
-   DEDICATION
-========================= */
 
 .dedication {
-  max-width:850px;
-  margin:20px auto 0;
-  padding:18px 22px;
-  color:#f3dca3;
-  font-family:Tahoma,Arial,sans-serif;
-  font-size:18px;
-  font-weight:600;
-  line-height:2.2;
-  text-align:center;
-  background:rgba(255,255,255,.06);
-  border:1px solid rgba(198,164,92,.35);
-  border-radius:14px;
+    color: #f4d9a0;
+    line-height: 2;
+    font-size: clamp(17px, 2vw, 23px);
+    border: 1px solid #c6a45c66;
+    padding: 15px;
+    border-radius: 14px;
+    max-width: 1000px;
+    margin: auto;
+    font-family: Georgia, serif;
 }
 
-/* =========================
-   MAIN LAYOUT
-========================= */
-
-.container {
-  max-width:1150px;
-  margin:auto;
-  padding:25px 18px;
+.dedication div + div {
+    margin-top: 5px;
 }
 
-.panel {
-  background:white;
-  border:1px solid var(--border);
-  border-radius:18px;
-  padding:24px;
-  margin-bottom:22px;
-  box-shadow:0 5px 25px #163c2910;
+main {
+    max-width: 1120px;
+    margin: auto;
+    padding: 18px;
 }
 
-.section-title {
-  margin:0 0 20px;
-  font-size:21px;
-}
-
-/* =========================
-   PROGRESS
-========================= */
-
-.progress-info {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:12px;
-  margin-bottom:15px;
-  font-weight:bold;
-}
-
-.progress-track {
-  background:#e8ede8;
-  height:15px;
-  border-radius:30px;
-  overflow:hidden;
-}
-
-.progress-fill {
-  height:100%;
-  width:0%;
-  background:linear-gradient(90deg,#c6a45c,#17664f);
-  border-radius:30px;
-  transition:width .5s;
+.box {
+    background: white;
+    border: 1px solid #e5e5da;
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 18px;
+    box-shadow: 0 3px 14px #0000000b;
 }
 
 .stats {
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:15px;
-  margin-top:23px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    text-align: center;
 }
 
-.stat {
-  text-align:center;
-  border-left:1px solid var(--border);
+.stats strong {
+    display: block;
+    font-size: 26px;
+    color: var(--green);
 }
 
-.stat:last-child {
-  border:0;
+.stats span {
+    font-size: 12px;
 }
 
-.stat-number {
-  display:block;
-  font-size:30px;
-  font-weight:bold;
-  color:var(--green);
-}
-
-.stat-label {
-  font-size:13px;
-  color:var(--muted);
-}
-
-/* =========================
-   NAME
-========================= */
-
-.name-row {
-  display:flex;
-  gap:12px;
-  align-items:end;
-}
-
-.name-field {
-  flex:1;
+select, input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #cbd8ce;
+    border-radius: 9px;
+    font: inherit;
+    background: white;
 }
 
 label {
-  display:block;
-  margin-bottom:10px;
-  font-weight:bold;
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
 }
 
-input {
-  width:100%;
-  padding:14px;
-  border:1px solid #d7dfd8;
-  border-radius:10px;
-  background:white;
-  font-size:16px;
+.bar {
+    height: 14px;
+    border-radius: 12px;
+    background: #e4eae3;
+    overflow: hidden;
+    margin-top: 15px;
 }
 
-.primary-button {
-  border:0;
-  background:var(--gold);
-  color:white;
-  border-radius:10px;
-  padding:15px 22px;
-  font-weight:bold;
+.fill {
+    background: var(--gold);
+    height: 100%;
+    width: 0;
+    transition: width .3s;
 }
-
-.hint {
-  color:var(--muted);
-  font-size:12px;
-  line-height:1.8;
-}
-
-/* =========================
-   TABS
-========================= */
 
 .tabs {
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:10px;
-  margin-bottom:22px;
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
 }
 
-.tab {
-  border:1px solid var(--border);
-  background:white;
-  padding:15px 8px;
-  border-radius:12px;
-  color:var(--text);
-  font-weight:bold;
+.tabs button {
+    flex: 1;
 }
 
-.tab.active {
-  background:var(--green);
-  color:white;
-  border-color:var(--green);
+.btn {
+    border: 0;
+    background: var(--green);
+    color: white;
+    border-radius: 9px;
+    padding: 12px;
+    font: inherit;
+    cursor: pointer;
 }
 
-/* =========================
-   PART CARDS
-========================= */
-
-.parts-grid {
-  display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:16px;
+.btn:disabled {
+    opacity: .5;
+    cursor: wait;
 }
 
-.part-card {
-  background:white;
-  border:1px solid var(--border);
-  border-radius:17px;
-  padding:22px 15px;
-  text-align:center;
-  box-shadow:0 4px 18px #163c2910;
-  min-width:0;
+.btn.alt {
+    background: #a7813e;
 }
 
-.part-icon {
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  width:55px;
-  height:65px;
-  margin:0 auto 15px;
-  border:3px double var(--gold);
-  border-radius:5px 11px 11px 5px;
-  background:var(--green);
-  color:#f3d68b;
-  font-size:28px;
+.btn.danger {
+    background: #a84747;
 }
 
-.part-title {
-  font-size:22px;
-  font-weight:bold;
-  margin-bottom:14px;
+.btn.light {
+    background: #e6efe8;
+    color: #144d38;
 }
 
-.badge {
-  display:inline-block;
-  padding:8px 13px;
-  border-radius:30px;
-  font-size:12px;
-  font-weight:bold;
+.active {
+    outline: 3px solid var(--gold);
 }
 
-.badge.available {
-  background:#e0f3e5;
-  color:#17653e;
+.grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 13px;
 }
 
-.badge.reserved {
-  background:#fff0ce;
-  color:#956000;
+.card {
+    background: white;
+    border: 1px solid #e5e5da;
+    border-top: 4px solid #28734e;
+    border-radius: 14px;
+    padding: 17px 12px;
+    text-align: center;
 }
 
-.badge.completed {
-  background:#dceeff;
-  color:#205c91;
+.card.reserved {
+    border-top-color: #e5a442;
 }
 
-.reader {
-  margin:15px 0;
-  font-size:13px;
-  min-height:20px;
-  overflow-wrap:anywhere;
+.card.completed {
+    border-top-color: #3785bb;
 }
 
-.card-button {
-  display:block;
-  width:100%;
-  border:0;
-  padding:12px 8px;
-  border-radius:9px;
-  margin-top:9px;
-  font-weight:bold;
-  color:white;
-  background:var(--green);
+.card h3 {
+    margin: 4px 0 12px;
 }
 
-.card-button.complete {
-  background:#b99549;
+.card p {
+    font-size: 13px;
+    overflow-wrap: anywhere;
 }
 
-.card-button.cancel {
-  background:white;
-  color:var(--red);
-  border:1px solid #d8b4b4;
+.card button {
+    width: 100%;
+    margin-top: 8px;
 }
 
-.empty {
-  grid-column:1/-1;
-  padding:35px;
-  text-align:center;
-  background:white;
-  border-radius:15px;
-  color:var(--muted);
+.msg {
+    padding: 14px;
+    background: #e2f1e8;
+    border-radius: 10px;
+    margin-bottom: 15px;
 }
 
-/* =========================
-   MESSAGES
-========================= */
-
-.message {
-  display:none;
-  padding:15px;
-  margin-bottom:20px;
-  background:#e0f3e5;
-  border-radius:12px;
-  text-align:center;
-  line-height:1.8;
+.msg.error {
+    background: #ffe5e5;
+    color: #962626;
 }
 
-.message.error {
-  background:#ffe7e7;
-  color:#a02d2d;
+.muted {
+    color: #6e7c73;
 }
 
-.share-button {
-  display:block;
-  width:100%;
-  margin-top:25px;
-  padding:17px;
-  border:0;
-  border-radius:12px;
-  background:#168c54;
-  color:white;
-  font-weight:bold;
-  font-size:16px;
+.hidden {
+    display: none;
 }
 
 footer {
-  text-align:center;
-  padding:30px 15px;
-  color:#6b796f;
-  line-height:2;
+    text-align: center;
+    padding: 22px;
+    color: #6c796d;
 }
 
-/* =========================
-   MOBILE
-========================= */
-
-@media(max-width:850px) {
-  .parts-grid {
-    grid-template-columns:repeat(3,minmax(0,1fr));
-  }
+@media(max-width:800px) {
+    .grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
 }
 
 @media(max-width:600px) {
-  .hero {
-    padding:28px 15px 35px;
-  }
+    .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+    }
 
-  .hero h1 {
-    font-size:26px;
-  }
+    .stats strong {
+        font-size: 20px;
+    }
 
-  .hero h2 {
-    font-size:17px;
-  }
+    .stats span {
+        font-size: 10px;
+    }
 
-  .dedication {
-    font-size:15px;
-    padding:14px;
-    line-height:2.1;
-  }
+    .box {
+        padding: 14px;
+    }
 
-  .container {
-    padding:15px 10px;
-  }
-
-  .panel {
-    padding:18px 13px;
-  }
-
-  .parts-grid {
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:10px;
-  }
-
-  .part-card {
-    padding:16px 9px;
-  }
-
-  .part-title {
-    font-size:18px;
-  }
-
-  .name-row {
-    flex-direction:column;
-    align-items:stretch;
-  }
-
-  .name-field {
-    width:100%;
-  }
-
-  .stat-number {
-    font-size:24px;
-  }
-
-  .stat-label {
-    font-size:11px;
-  }
-
-  .tab {
-    font-size:12px;
-    padding:13px 4px;
-  }
-
-  .card-button {
-    font-size:12px;
-  }
+    .tabs .btn {
+        font-size: 12px;
+        padding: 10px 3px;
+    }
 }
 </style>
 </head>
 
 <body>
 
-<header class="hero">
-  <div class="hero-content">
-
-    <div class="mosque">🕌</div>
+<header>
+    <div style="font-size:42px">🕌</div>
 
     <h1>ختمة القرآن الكريم</h1>
-
     <h2>مسجد صلاح الدين الأيوبي</h2>
 
-    <div class="gold-line"></div>
-
     <div class="dedication">
-
-  <div class="dedication-line">
-    قياما ببعض حق أخينا م محمد سعيد رحمه الله علينا
-  </div>
-
-  <div class="dedication-line">
-    وهذه بخلاف الختمات الموزعة بالمسجد
-  </div>
-
-  <div class="dedication-line">
-   {الدعاء بعد صلاة العشاء}
-  </div>
-
-</div>
-
-  </div>
+        <div>قياما ببعض حق أخينا م محمد سعيد رحمه الله علينا</div>
+        <div>هذه بخلاف الختمات الموزعة بالمسجد</div>
+        <div>والدعاء بعد صلاة العشاء</div>
+    </div>
 </header>
 
-<main class="container">
+<main>
 
-  <div
-    id="message"
-    class="message"
-    role="status"
-    aria-live="polite">
-  </div>
+    <div id="message" class="msg hidden"
+         role="status" aria-live="polite"></div>
 
-  <!-- Progress -->
+    <section class="box">
 
-  <section class="panel">
+        <label for="series">اختر الختمة</label>
+        <select id="series"></select>
 
-    <h3 class="section-title">📊 تقدم الختمة</h3>
+        <p id="seriesNote" class="muted"></p>
 
-    <div class="progress-info">
-      <span id="progressCount">0 من 30 جزءًا</span>
-      <span id="progressPercent">0%</span>
-    </div>
+        <div class="stats">
 
-    <div class="progress-track">
-      <div id="progressFill" class="progress-fill"></div>
-    </div>
+            <div>
+                <strong id="doneAll">0</strong>
+                <span>ختمات مكتملة</span>
+            </div>
 
-    <div class="stats">
+            <div>
+                <strong id="available">0</strong>
+                <span>متاح</span>
+            </div>
 
-      <div class="stat">
-        <span class="stat-number" id="availableCount">0</span>
-        <span class="stat-label">📖 متاح</span>
-      </div>
+            <div>
+                <strong id="reserved">0</strong>
+                <span>جاري القراءة</span>
+            </div>
 
-      <div class="stat">
-        <span class="stat-number" id="reservedCount">0</span>
-        <span class="stat-label">⏳ جاري القراءة</span>
-      </div>
+            <div>
+                <strong id="completed">0</strong>
+                <span>مكتمل</span>
+            </div>
 
-      <div class="stat">
-        <span class="stat-number" id="completedCount">0</span>
-        <span class="stat-label">✅ مكتمل</span>
-      </div>
+        </div>
 
-    </div>
+        <div class="bar">
+            <div id="fill" class="fill"></div>
+        </div>
 
-  </section>
+        <p id="progress" class="muted"
+           style="text-align:center"></p>
 
-  <!-- Reader name -->
+    </section>
 
-  <section class="panel">
+    <section class="box">
 
-    <label for="readerName">👤 اسمك في الختمة</label>
+        <label for="readerName">اسمك في الختمة</label>
 
-    <div class="name-row">
-
-      <div class="name-field">
         <input
-          id="readerName"
-          type="text"
-          maxlength="80"
-          placeholder="اكتب اسمك هنا..."
-          autocomplete="name">
-      </div>
+            id="readerName"
+            maxlength="80"
+            placeholder="اكتب اسمك هنا">
 
-      <button
-        type="button"
-        class="primary-button"
-        id="saveName">
-        حفظ الاسم
-      </button>
+        <p class="muted">
+            تقدر تحجز أكتر من جزء،
+            وتتابع حجوزاتك في أي ختمة.
+        </p>
 
-    </div>
+    </section>
 
-    <p class="hint">
-      يمكنك حجز أكثر من جزء، وسيظهر اسمك بجانب الأجزاء المحجوزة.
-    </p>
+    <nav class="tabs">
 
-  </section>
+        <button class="btn active" data-tab="all">
+            كل الأجزاء
+        </button>
 
-  <!-- Tabs -->
+        <button class="btn light" data-tab="mine">
+            حجوزاتي
+        </button>
 
-  <nav class="tabs" aria-label="أقسام الختمة">
+        <button class="btn light" data-tab="completed">
+            المكتملة
+        </button>
 
-    <button type="button" class="tab active" data-tab="all">
-      📖 كل الأجزاء
+    </nav>
+
+    <section id="parts" class="grid"
+             aria-live="polite"></section>
+
+    <button
+        id="share"
+        class="btn"
+        style="width:100%;margin-top:20px;background:#178b52">
+        مشاركة الختمة على WhatsApp
     </button>
-
-    <button type="button" class="tab" data-tab="mine">
-      🔖 حجوزاتي
-    </button>
-
-    <button type="button" class="tab" data-tab="completed">
-      ✅ المكتملة
-    </button>
-
-  </nav>
-
-  <!-- Parts -->
-
-  <section
-    id="partsContainer"
-    class="parts-grid"
-    aria-live="polite">
-
-    <div class="empty">
-      جاري تحميل الأجزاء...
-    </div>
-
-  </section>
-
-  <!-- Share -->
-
-  <button
-    type="button"
-    class="share-button"
-    id="shareButton">
-    📲 مشاركة الختمة على WhatsApp
-  </button>
 
 </main>
 
 <footer>
-  <div>اللهم اجعل القرآن العظيم ربيع قلوبنا ونور صدورنا</div>
-  <div>مسجد صلاح الدين الأيوبي</div>
+    اللهم اجعل القرآن العظيم ربيع قلوبنا ونور صدورنا
 </footer>
 
 <script>
 
-/* =========================
-   SUPABASE CONFIGURATION
-========================= */
+const URL = "https://cpgyzlbyjmmpkvatomyd.supabase.co";
 
-const SUPABASE_URL =
-  "https://cpgyzlbyjmmpkvatomyd.supabase.co";
+const KEY =
+    "sb_publishable_bMykIr0-vsilkqNxhslKFQ_WuhWdhur";
 
-const SUPABASE_KEY =
-  "sb_publishable_bMykIr0-vsilkqNxhslKFQ_WuhWdhur";
+const db = window.supabase.createClient(URL, KEY);
 
-const db = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY,
-  {
-    auth: {
-      persistSession:true,
-      autoRefreshToken:true
-    }
-  }
-);
-
-/* =========================
-   APPLICATION STATE
-========================= */
-
-let currentUser = null;
+let user = null;
+let series = [];
+let selected = null;
 let parts = [];
-let currentTab = "all";
+let tab = "all";
 let busy = false;
 
-const container =
-  document.getElementById("partsContainer");
+const $ = id => document.getElementById(id);
 
-const nameInput =
-  document.getElementById("readerName");
+const saved = localStorage.getItem("khatmah_name");
 
-const messageBox =
-  document.getElementById("message");
-
-/* =========================
-   LOCAL NAME
-========================= */
-
-try {
-  nameInput.value =
-    localStorage.getItem("khatmah_name") || "";
-} catch(error) {
-  console.warn("Local storage unavailable");
+if (saved) {
+    $("readerName").value = saved;
 }
 
-function saveNameLocally(name) {
-  try {
-    localStorage.setItem("khatmah_name",name);
-  } catch(error) {
-    console.warn("Could not save name");
-  }
+function msg(text, error = false) {
+    $("message").textContent = text;
+    $("message").className =
+        "msg" + (error ? " error" : "");
 }
 
-document.getElementById("saveName")
-  .addEventListener("click",()=>{
+function el(tag, text, cls) {
+    const e = document.createElement(tag);
 
-    const name = nameInput.value.trim();
-
-    if(name.length < 2 || name.length > 80) {
-      showMessage(
-        "من فضلك اكتب اسمًا من حرفين إلى 80 حرفًا.",
-        true
-      );
-      return;
+    if (text !== undefined) {
+        e.textContent = text;
     }
 
-    saveNameLocally(name);
-
-    showMessage("✅ تم حفظ الاسم على هذا الجهاز.");
-  });
-
-/* =========================
-   MESSAGES
-========================= */
-
-function showMessage(text,isError=false) {
-
-  messageBox.textContent = text;
-
-  messageBox.className =
-    isError ? "message error" : "message";
-
-  messageBox.style.display = "block";
-}
-
-function hideMessage() {
-  messageBox.style.display = "none";
-}
-
-/* =========================
-   AUTHENTICATION
-========================= */
-
-async function initializeAuth() {
-
-  try {
-
-    const {data,error} =
-      await db.auth.getSession();
-
-    if(error) throw error;
-
-    if(data.session?.user) {
-
-      currentUser = data.session.user;
-
-    } else {
-
-      const result =
-        await db.auth.signInAnonymously();
-
-      if(result.error) throw result.error;
-
-      currentUser = result.data.user;
+    if (cls) {
+        e.className = cls;
     }
 
-    await loadParts();
-
-  } catch(error) {
-
-    console.error(error);
-
-    showMessage(
-      "تعذر تسجيل الدخول. حاول تحديث الصفحة.",
-      true
-    );
-  }
+    return e;
 }
 
-/* =========================
-   LOAD PARTS
-========================= */
+async function start() {
+    try {
+        let { data, error } = await db.auth.getSession();
 
-async function loadParts() {
+        if (error) throw error;
 
-  try {
+        if (!data.session) {
+            const result = await db.auth.signInAnonymously();
 
-    const {data,error} = await db
-      .from("khatmah_parts")
-      .select(
-        "part_number,reader_name,status,user_id"
-      )
-      .order("part_number");
+            if (result.error) throw result.error;
 
-    if(error) throw error;
+            user = result.data.user;
+        } else {
+            user = data.session.user;
+        }
 
-    if(!data || data.length !== 30) {
-      throw new Error("Invalid parts count");
+        await refreshSeries();
+
+    } catch (error) {
+        console.error(error);
+
+        msg(
+            "تعذر الاتصال، جرّب تحديث الصفحة.",
+            true
+        );
+    }
+}
+
+async function refreshSeries() {
+
+    const { data, error } =
+        await db.rpc("get_khatmah_stats_v2");
+
+    if (error) {
+        msg(
+            "تعذر تحميل الختمات: " + error.message,
+            true
+        );
+        return;
     }
 
-    parts = data;
+    series = data || [];
 
-    renderStats();
-    renderParts();
-
-  } catch(error) {
-
-    console.error(error);
-
-    showMessage(
-      "تعذر تحميل الأجزاء. تأكد من الاتصال بالإنترنت.",
-      true
-    );
-  }
-}
-
-/* =========================
-   STATISTICS
-========================= */
-
-function renderStats() {
-
-  const available = parts.filter(
-    p => p.status === "available"
-  ).length;
-
-  const reserved = parts.filter(
-    p => p.status === "reserved"
-  ).length;
-
-  const completed = parts.filter(
-    p => p.status === "completed"
-  ).length;
-
-  document.getElementById("availableCount")
-    .textContent = available;
-
-  document.getElementById("reservedCount")
-    .textContent = reserved;
-
-  document.getElementById("completedCount")
-    .textContent = completed;
-
-  document.getElementById("progressCount")
-    .textContent = completed + " من 30 جزءًا";
-
-  const percentage =
-    Math.round(completed / 30 * 100);
-
-  document.getElementById("progressPercent")
-    .textContent = percentage + "%";
-
-  document.getElementById("progressFill")
-    .style.width = percentage + "%";
-
-  if(completed === 30) {
-    showMessage(
-      "🎉 الحمد لله، اكتملت ختمة القرآن الكريم. تقبل الله من الجميع."
-    );
-  }
-}
-
-/* =========================
-   ELEMENT HELPERS
-========================= */
-
-function createElement(tag,className,text) {
-
-  const el = document.createElement(tag);
-
-  if(className) {
-    el.className = className;
-  }
-
-  if(text !== undefined) {
-    el.textContent = text;
-  }
-
-  return el;
-}
-
-function makeButton(text,className,handler) {
-
-  const button =
-    createElement("button",className,text);
-
-  button.type = "button";
-
-  button.disabled = busy || !currentUser;
-
-  button.addEventListener("click",handler);
-
-  return button;
-}
-
-/* =========================
-   RENDER PARTS
-========================= */
-
-function renderParts() {
-
-  container.replaceChildren();
-
-  let filtered = parts;
-
-  if(currentTab === "mine") {
-
-    filtered = parts.filter(
-      p => p.user_id === currentUser?.id
-    );
-
-  } else if(currentTab === "completed") {
-
-    filtered = parts.filter(
-      p => p.status === "completed"
-    );
-  }
-
-  if(filtered.length === 0) {
-
-    container.appendChild(
-      createElement(
-        "div",
-        "empty",
-        "لا توجد أجزاء في هذا القسم حاليًا."
-      )
-    );
-
-    return;
-  }
-
-  filtered.forEach(part=>{
-
-    const card =
-      createElement("article","part-card");
-
-    card.appendChild(
-      createElement("div","part-icon","۞")
-    );
-
-    card.appendChild(
-      createElement(
-        "div",
-        "part-title",
-        "الجزء " + part.part_number
-      )
-    );
-
-    const statusText = {
-      available:"🟢 متاح",
-      reserved:"⏳ جاري القراءة",
-      completed:"✅ تمت القراءة"
-    };
-
-    card.appendChild(
-      createElement(
-        "div",
-        "badge " + part.status,
-        statusText[part.status] || "غير معروف"
-      )
-    );
-
-    card.appendChild(
-      createElement(
-        "div",
-        "reader",
-        part.reader_name
-          ? "👤 " + part.reader_name
-          : " "
-      )
-    );
-
-    const isMine =
-      part.user_id === currentUser?.id;
-
-    /* Available part */
-
-    if(part.status === "available") {
-
-      card.appendChild(
-        makeButton(
-          "حجز الجزء",
-          "card-button",
-          ()=>reservePart(part.part_number)
-        )
-      );
+    if (!series.length) {
+        msg("لا توجد ختمات متاحة.", true);
+        return;
     }
 
-    /* My reserved part */
+    const old = selected;
 
-    if(part.status === "reserved" && isMine) {
+    const q =
+        new URLSearchParams(location.search).get("k");
 
-      card.appendChild(
-        makeButton(
-          "✅ أتممت القراءة",
-          "card-button complete",
-          ()=>completePart(part.part_number)
-        )
-      );
+    selected =
+        series.find(
+            x => String(x.khatmah_number) === q
+        )?.khatmah_id
+        ||
+        series.find(
+            x => x.khatmah_id === old
+        )?.khatmah_id
+        ||
+        series[series.length - 1].khatmah_id;
 
-      card.appendChild(
-        makeButton(
-          "إلغاء الحجز",
-          "card-button cancel",
-          ()=>cancelPart(part.part_number)
-        )
-      );
-    }
+    $("series").replaceChildren();
 
-    /* Completed part */
+    series.forEach(s => {
+        const option = el(
+            "option",
+            "الختمة رقم " + s.khatmah_number +
+            (s.is_completed ? " (مكتملة)" : "")
+        );
 
-    if(part.status === "completed") {
+        option.value = s.khatmah_id;
 
-      card.appendChild(
-        createElement(
-          "div",
-          "hint",
-          "تقبل الله صالح الأعمال"
-        )
-      );
-    }
+        $("series").append(option);
+    });
 
-    container.appendChild(card);
+    $("series").value = selected;
 
-  });
+    $("doneAll").textContent =
+        series.filter(x => x.is_completed).length;
+
+    await load();
 }
 
-/* =========================
-   DATABASE OPERATIONS
-========================= */
+async function load() {
 
-async function runOperation(
-  functionName,
-  parameters
-) {
+    if (!selected || busy) return;
 
-  if(busy || !currentUser) return;
-
-  busy = true;
-
-  renderParts();
-  hideMessage();
-
-  try {
-
-    const {data,error} =
-      await db.rpc(functionName,parameters);
-
-    if(error) throw error;
-
-    if(data === true) {
-
-      showMessage("✅ تمت العملية بنجاح.");
-
-    } else {
-
-      showMessage(
-        "لم تتم العملية. ربما تغيرت حالة الجزء.",
-        true
-      );
-    }
-
-  } catch(error) {
-
-    console.error(error);
-
-    showMessage(
-      "حدث خطأ أثناء تنفيذ العملية.",
-      true
+    const { data, error } = await db.rpc(
+        "get_khatmah_parts_v2",
+        { p_khatmah_id: selected }
     );
 
-  } finally {
+    if (error) {
+        msg(
+            "تعذر تحميل الأجزاء: " + error.message,
+            true
+        );
+        return;
+    }
 
-    busy = false;
+    parts = data || [];
 
-    await loadParts();
-  }
+    const s =
+        series.find(x => x.khatmah_id === selected);
+
+    $("available").textContent =
+        parts.filter(p => p.status === "available").length;
+
+    $("reserved").textContent =
+        parts.filter(p => p.status === "reserved").length;
+
+    const done =
+        parts.filter(p => p.status === "completed").length;
+
+    $("completed").textContent = done;
+
+    $("fill").style.width = (done / 30 * 100) + "%";
+
+    $("progress").textContent =
+        done + " من 30 جزءًا";
+
+    $("seriesNote").textContent =
+        s?.is_completed
+            ? "الحمد لله، اكتملت هذه الختمة."
+            : "يمكنك متابعة الختمات الأخرى من القائمة.";
+
+    render();
 }
 
-/* =========================
-   RESERVE PART
-========================= */
+function render() {
 
-async function reservePart(partNumber) {
+    $("parts").replaceChildren();
 
-  const name = nameInput.value.trim();
-
-  if(name.length < 2 || name.length > 80) {
-
-    showMessage(
-      "اكتب اسمك أولًا من حرفين إلى 80 حرفًا.",
-      true
+    const filtered = parts.filter(p =>
+        tab === "all" ||
+        (tab === "mine" && p.is_mine) ||
+        (tab === "completed" && p.status === "completed")
     );
 
-    nameInput.focus();
-
-    return;
-  }
-
-  saveNameLocally(name);
-
-  await runOperation(
-    "reserve_part",
-    {
-      p_part_number:partNumber,
-      p_reader_name:name
+    if (!filtered.length) {
+        $("parts").append(
+            el("div", "لا توجد أجزاء في هذا القسم.", "box")
+        );
+        return;
     }
-  );
+
+    filtered.forEach(p => {
+
+        const card =
+            el("article", undefined, "card " + p.status);
+
+        card.append(
+            el("h3", "الجزء " + p.part_number),
+            el(
+                "p",
+                p.status === "available"
+                    ? "🟢 متاح"
+                    : p.status === "reserved"
+                    ? "⏳ جاري القراءة"
+                    : "✅ تمت القراءة"
+            )
+        );
+
+        if (p.reader_name) {
+            card.append(
+                el("p", "👤 " + p.reader_name)
+            );
+        }
+
+        if (p.status === "available") {
+
+            const button =
+                el("button", "حجز الجزء", "btn");
+
+            button.disabled = busy;
+
+            button.onclick =
+                () => reserve(p.part_number);
+
+            card.append(button);
+        }
+
+        if (p.status === "reserved" && p.is_mine) {
+
+            const complete =
+                el("button", "✅ أتممت القراءة", "btn alt");
+
+            complete.disabled = busy;
+
+            complete.onclick = () =>
+                act(
+                    "complete_part_v2",
+                    p.part_number,
+                    true
+                );
+
+            const cancel =
+                el("button", "إلغاء الحجز", "btn danger");
+
+            cancel.disabled = busy;
+
+            cancel.onclick = () =>
+                act(
+                    "cancel_part_v2",
+                    p.part_number,
+                    true
+                );
+
+            card.append(complete, cancel);
+        }
+
+        $("parts").append(card);
+    });
 }
 
-/* =========================
-   COMPLETE PART
-========================= */
+async function reserve(number) {
 
-async function completePart(partNumber) {
+    const name = $("readerName").value.trim();
 
-  const confirmed = confirm(
-    "هل أتممت قراءة الجزء " + partNumber + "؟"
-  );
-
-  if(!confirmed) return;
-
-  await runOperation(
-    "complete_part",
-    {
-      p_part_number:partNumber
+    if (name.length < 2 || name.length > 80) {
+        msg(
+            "اكتب اسمك من حرفين إلى 80 حرفًا.",
+            true
+        );
+        return;
     }
-  );
+
+    localStorage.setItem("khatmah_name", name);
+
+    await act(
+        "reserve_part_v2",
+        number,
+        false,
+        name
+    );
 }
 
-/* =========================
-   CANCEL RESERVATION
-========================= */
+async function act(functionName, number, confirmFirst, name) {
 
-async function cancelPart(partNumber) {
+    if (busy) return;
 
-  const confirmed = confirm(
-    "هل تريد إلغاء حجز الجزء " + partNumber + "؟"
-  );
+    if (confirmFirst) {
+        const question =
+            functionName === "complete_part_v2"
+                ? "هل أتممت قراءة الجزء " + number + "؟"
+                : "هل تريد إلغاء حجز الجزء " + number + "؟";
 
-  if(!confirmed) return;
-
-  await runOperation(
-    "cancel_part",
-    {
-      p_part_number:partNumber
+        if (!confirm(question)) return;
     }
-  );
+
+    busy = true;
+    render();
+
+    try {
+
+        const args = {
+            p_khatmah_id: selected,
+            p_part_number: number
+        };
+
+        if (name) {
+            args.p_reader_name = name;
+        }
+
+        const { data, error } =
+            await db.rpc(functionName, args);
+
+        if (error) throw error;
+
+        msg(
+            data === true
+                ? "✅ تمت العملية بنجاح."
+                : "الجزء اتغيرت حالته، هنحدّث البيانات.",
+            data !== true
+        );
+
+    } catch (error) {
+
+        console.error(error);
+
+        msg(
+            "العملية لم تتم: " + error.message,
+            true
+        );
+
+    } finally {
+
+        busy = false;
+
+        await refreshSeries();
+    }
 }
 
-/* =========================
-   TABS
-========================= */
+$("series").onchange = async () => {
+    selected = Number($("series").value);
+    await load();
+};
 
-document.querySelectorAll(".tab")
-  .forEach(button=>{
+document.querySelectorAll("[data-tab]").forEach(button => {
 
-    button.addEventListener("click",()=>{
+    button.onclick = () => {
 
-      document.querySelectorAll(".tab")
-        .forEach(tab=>{
-          tab.classList.remove("active");
+        tab = button.dataset.tab;
+
+        document.querySelectorAll("[data-tab]").forEach(x => {
+            x.className = "btn light";
         });
 
-      button.classList.add("active");
+        button.className = "btn active";
 
-      currentTab = button.dataset.tab;
+        render();
+    };
+});
 
-      renderParts();
+$("share").onclick = () => {
 
-    });
-  });
+    const s =
+        series.find(x => x.khatmah_id === selected);
 
-/* =========================
-   WHATSAPP SHARING
-========================= */
-
-document.getElementById("shareButton")
-  .addEventListener("click",()=>{
-
-    const text =
-      "🕌 ختمة القرآن الكريم\n" +
-      "مسجد صلاح الدين الأيوبي\n\n" +
-      "شارك معنا في ختمة القرآن الكريم:\n" +
-      window.location.href;
-
-    const url =
-      "https://wa.me/?text=" +
-      encodeURIComponent(text);
+    const link =
+        location.origin +
+        location.pathname +
+        "?k=" +
+        s.khatmah_number;
 
     window.open(
-      url,
-      "_blank",
-      "noopener,noreferrer"
+        "https://wa.me/?text=" +
+        encodeURIComponent(
+            "🕌 ختمة القرآن الكريم - مسجد صلاح الدين الأيوبي\n" +
+            link
+        ),
+        "_blank",
+        "noopener,noreferrer"
     );
+};
 
-  });
+setInterval(() => {
+    if (user && !busy && !document.hidden) {
+        refreshSeries();
+    }
+}, 12000);
 
-/* =========================
-   AUTO REFRESH
-========================= */
-
-setInterval(()=>{
-
-  if(currentUser && !busy && !document.hidden) {
-    loadParts();
-  }
-
-},8000);
-
-/* =========================
-   START APPLICATION
-========================= */
-
-initializeAuth();
+start();
 
 </script>
-
 </body>
 </html>
