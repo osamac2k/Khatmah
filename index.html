@@ -18,9 +18,12 @@
   --muted:#718078;
   --white:#fff;
   --border:#e8e8df;
+  --red:#a43c3c;
 }
 
-* { box-sizing:border-box; }
+* {
+  box-sizing:border-box;
+}
 
 body {
   margin:0;
@@ -29,32 +32,39 @@ body {
   font-family:Tahoma,Arial,sans-serif;
 }
 
-button,input { font:inherit; }
+button,input {
+  font:inherit;
+}
 
 button {
   cursor:pointer;
   transition:background .2s,transform .2s;
 }
 
-button:active { transform:scale(.98); }
+button:active {
+  transform:scale(.98);
+}
 
 button:disabled {
   opacity:.55;
   cursor:not-allowed;
 }
 
-button:focus-visible,input:focus-visible {
+button:focus-visible,
+input:focus-visible {
   outline:3px solid var(--gold);
   outline-offset:2px;
 }
 
-/* Header */
+/* =========================
+   HEADER
+========================= */
 
 .hero {
   background:linear-gradient(135deg,#103f34,#197257);
   color:white;
   text-align:center;
-  padding:40px 18px 45px;
+  padding:42px 18px 46px;
   border-bottom:5px solid var(--gold);
   position:relative;
   overflow:hidden;
@@ -72,11 +82,13 @@ button:focus-visible,input:focus-visible {
 
 .hero-content {
   position:relative;
-  max-width:850px;
+  max-width:900px;
   margin:auto;
 }
 
-.mosque { font-size:48px; }
+.mosque {
+  font-size:48px;
+}
 
 .hero h1 {
   font-size:34px;
@@ -97,19 +109,28 @@ button:focus-visible,input:focus-visible {
   margin:20px auto;
 }
 
+/* =========================
+   DEDICATION
+========================= */
+
 .dedication {
-  max-width:750px;
-  margin:15px auto 0;
+  max-width:850px;
+  margin:20px auto 0;
   padding:18px 22px;
-  border:1px solid #ffffff35;
-  border-radius:15px;
-  background:#ffffff12;
-  line-height:2;
-  font-size:16px;
-  color:#fff5dc;
+  color:#f3dca3;
+  font-family:Tahoma,Arial,sans-serif;
+  font-size:18px;
+  font-weight:600;
+  line-height:2.2;
+  text-align:center;
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(198,164,92,.35);
+  border-radius:14px;
 }
 
-/* Main layout */
+/* =========================
+   MAIN LAYOUT
+========================= */
 
 .container {
   max-width:1150px;
@@ -131,7 +152,9 @@ button:focus-visible,input:focus-visible {
   font-size:21px;
 }
 
-/* Progress */
+/* =========================
+   PROGRESS
+========================= */
 
 .progress-info {
   display:flex;
@@ -159,7 +182,7 @@ button:focus-visible,input:focus-visible {
 
 .stats {
   display:grid;
-  grid-template-columns:repeat(3,1fr);
+  grid-template-columns:repeat(3,minmax(0,1fr));
   gap:15px;
   margin-top:23px;
 }
@@ -169,7 +192,9 @@ button:focus-visible,input:focus-visible {
   border-left:1px solid var(--border);
 }
 
-.stat:last-child { border:0; }
+.stat:last-child {
+  border:0;
+}
 
 .stat-number {
   display:block;
@@ -183,7 +208,9 @@ button:focus-visible,input:focus-visible {
   color:var(--muted);
 }
 
-/* Name */
+/* =========================
+   NAME
+========================= */
 
 .name-row {
   display:flex;
@@ -191,7 +218,9 @@ button:focus-visible,input:focus-visible {
   align-items:end;
 }
 
-.name-field { flex:1; }
+.name-field {
+  flex:1;
+}
 
 label {
   display:block;
@@ -204,14 +233,14 @@ input {
   padding:14px;
   border:1px solid #d7dfd8;
   border-radius:10px;
-  background:#fff;
+  background:white;
   font-size:16px;
 }
 
 .primary-button {
   border:0;
   background:var(--gold);
-  color:#fff;
+  color:white;
   border-radius:10px;
   padding:15px 22px;
   font-weight:bold;
@@ -223,11 +252,13 @@ input {
   line-height:1.8;
 }
 
-/* Tabs */
+/* =========================
+   TABS
+========================= */
 
 .tabs {
   display:grid;
-  grid-template-columns:repeat(3,1fr);
+  grid-template-columns:repeat(3,minmax(0,1fr));
   gap:10px;
   margin-bottom:22px;
 }
@@ -247,7 +278,9 @@ input {
   border-color:var(--green);
 }
 
-/* Cards */
+/* =========================
+   PART CARDS
+========================= */
 
 .parts-grid {
   display:grid;
@@ -327,17 +360,14 @@ input {
   background:var(--green);
 }
 
-.card-button.complete { background:#b99549; }
+.card-button.complete {
+  background:#b99549;
+}
 
 .card-button.cancel {
   background:white;
-  color:#a43c3c;
+  color:var(--red);
   border:1px solid #d8b4b4;
-}
-
-.card-button.secondary {
-  background:#edf3ef;
-  color:var(--green);
 }
 
 .empty {
@@ -348,6 +378,10 @@ input {
   border-radius:15px;
   color:var(--muted);
 }
+
+/* =========================
+   MESSAGES
+========================= */
 
 .message {
   display:none;
@@ -384,7 +418,9 @@ footer {
   line-height:2;
 }
 
-/* Mobile */
+/* =========================
+   MOBILE
+========================= */
 
 @media(max-width:850px) {
   .parts-grid {
@@ -393,38 +429,70 @@ footer {
 }
 
 @media(max-width:600px) {
-  .hero { padding:28px 15px 35px; }
-  .hero h1 { font-size:26px; }
-  .hero h2 { font-size:17px; }
-  .dedication { font-size:14px; padding:13px; }
+  .hero {
+    padding:28px 15px 35px;
+  }
 
-  .container { padding:15px 10px; }
-  .panel { padding:18px 13px; }
+  .hero h1 {
+    font-size:26px;
+  }
+
+  .hero h2 {
+    font-size:17px;
+  }
+
+  .dedication {
+    font-size:15px;
+    padding:14px;
+    line-height:2.1;
+  }
+
+  .container {
+    padding:15px 10px;
+  }
+
+  .panel {
+    padding:18px 13px;
+  }
 
   .parts-grid {
     grid-template-columns:repeat(2,minmax(0,1fr));
     gap:10px;
   }
 
-  .part-card { padding:16px 9px; }
-  .part-title { font-size:18px; }
+  .part-card {
+    padding:16px 9px;
+  }
+
+  .part-title {
+    font-size:18px;
+  }
 
   .name-row {
     flex-direction:column;
     align-items:stretch;
   }
 
-  .name-field { width:100%; }
+  .name-field {
+    width:100%;
+  }
 
-  .stat-number { font-size:24px; }
-  .stat-label { font-size:11px; }
+  .stat-number {
+    font-size:24px;
+  }
+
+  .stat-label {
+    font-size:11px;
+  }
 
   .tab {
     font-size:12px;
     padding:13px 4px;
   }
 
-  .card-button { font-size:12px; }
+  .card-button {
+    font-size:12px;
+  }
 }
 </style>
 </head>
@@ -433,28 +501,35 @@ footer {
 
 <header class="hero">
   <div class="hero-content">
+
     <div class="mosque">🕌</div>
 
     <h1>ختمة القرآن الكريم</h1>
+
     <h2>مسجد صلاح الدين الأيوبي</h2>
 
     <div class="gold-line"></div>
 
     <div class="dedication">
-      إهداء ثواب هذه الختمة لروح أخينا
-      <strong>م. محمد سعيد رحمه الله</strong>
-      <br>
-      وهذه الختمة بخلاف الختمات الموزعة بالمسجد،
-      والدعاء بعد صلاة العشاء.
+      قياما ببعض حق أخينا م محمد سعيد رحمه الله علينا، هذه بخلاف الختمات الموزعة بالمسجد، والدعاء بعد صلاة العشاء
     </div>
+
   </div>
 </header>
 
 <main class="container">
 
-  <div id="message" class="message" role="status" aria-live="polite"></div>
+  <div
+    id="message"
+    class="message"
+    role="status"
+    aria-live="polite">
+  </div>
+
+  <!-- Progress -->
 
   <section class="panel">
+
     <h3 class="section-title">📊 تقدم الختمة</h3>
 
     <div class="progress-info">
@@ -467,6 +542,7 @@ footer {
     </div>
 
     <div class="stats">
+
       <div class="stat">
         <span class="stat-number" id="availableCount">0</span>
         <span class="stat-label">📖 متاح</span>
@@ -481,13 +557,19 @@ footer {
         <span class="stat-number" id="completedCount">0</span>
         <span class="stat-label">✅ مكتمل</span>
       </div>
+
     </div>
+
   </section>
 
+  <!-- Reader name -->
+
   <section class="panel">
+
     <label for="readerName">👤 اسمك في الختمة</label>
 
     <div class="name-row">
+
       <div class="name-field">
         <input
           id="readerName"
@@ -503,14 +585,19 @@ footer {
         id="saveName">
         حفظ الاسم
       </button>
+
     </div>
 
     <p class="hint">
       يمكنك حجز أكثر من جزء، وسيظهر اسمك بجانب الأجزاء المحجوزة.
     </p>
+
   </section>
 
+  <!-- Tabs -->
+
   <nav class="tabs" aria-label="أقسام الختمة">
+
     <button type="button" class="tab active" data-tab="all">
       📖 كل الأجزاء
     </button>
@@ -522,14 +609,29 @@ footer {
     <button type="button" class="tab" data-tab="completed">
       ✅ المكتملة
     </button>
+
   </nav>
 
-  <section id="partsContainer" class="parts-grid" aria-live="polite">
-    <div class="empty">جاري تحميل الأجزاء...</div>
+  <!-- Parts -->
+
+  <section
+    id="partsContainer"
+    class="parts-grid"
+    aria-live="polite">
+
+    <div class="empty">
+      جاري تحميل الأجزاء...
+    </div>
+
   </section>
 
-  <button type="button" class="share-button" id="shareButton">
-    مشاركة الختمة على WhatsApp
+  <!-- Share -->
+
+  <button
+    type="button"
+    class="share-button"
+    id="shareButton">
+    📲 مشاركة الختمة على WhatsApp
   </button>
 
 </main>
@@ -540,6 +642,11 @@ footer {
 </footer>
 
 <script>
+
+/* =========================
+   SUPABASE CONFIGURATION
+========================= */
+
 const SUPABASE_URL =
   "https://cpgyzlbyjmmpkvatomyd.supabase.co";
 
@@ -557,24 +664,72 @@ const db = window.supabase.createClient(
   }
 );
 
+/* =========================
+   APPLICATION STATE
+========================= */
+
 let currentUser = null;
 let parts = [];
 let currentTab = "all";
 let busy = false;
 
-const container = document.getElementById("partsContainer");
-const nameInput = document.getElementById("readerName");
-const messageBox = document.getElementById("message");
+const container =
+  document.getElementById("partsContainer");
+
+const nameInput =
+  document.getElementById("readerName");
+
+const messageBox =
+  document.getElementById("message");
+
+/* =========================
+   LOCAL NAME
+========================= */
 
 try {
-  nameInput.value = localStorage.getItem("khatmah_name") || "";
-} catch(e) {
+  nameInput.value =
+    localStorage.getItem("khatmah_name") || "";
+} catch(error) {
   console.warn("Local storage unavailable");
 }
 
-function showMessage(text,error=false) {
+function saveNameLocally(name) {
+  try {
+    localStorage.setItem("khatmah_name",name);
+  } catch(error) {
+    console.warn("Could not save name");
+  }
+}
+
+document.getElementById("saveName")
+  .addEventListener("click",()=>{
+
+    const name = nameInput.value.trim();
+
+    if(name.length < 2 || name.length > 80) {
+      showMessage(
+        "من فضلك اكتب اسمًا من حرفين إلى 80 حرفًا.",
+        true
+      );
+      return;
+    }
+
+    saveNameLocally(name);
+
+    showMessage("✅ تم حفظ الاسم على هذا الجهاز.");
+  });
+
+/* =========================
+   MESSAGES
+========================= */
+
+function showMessage(text,isError=false) {
+
   messageBox.textContent = text;
-  messageBox.className = error ? "message error" : "message";
+
+  messageBox.className =
+    isError ? "message error" : "message";
+
   messageBox.style.display = "block";
 }
 
@@ -582,49 +737,59 @@ function hideMessage() {
   messageBox.style.display = "none";
 }
 
-document.getElementById("saveName").addEventListener("click",()=>{
-  const name = nameInput.value.trim();
-
-  if(name.length < 2 || name.length > 80) {
-    showMessage("من فضلك اكتب اسمًا من حرفين إلى 80 حرفًا.",true);
-    return;
-  }
-
-  try {
-    localStorage.setItem("khatmah_name",name);
-  } catch(e) {
-    console.warn("Could not save name locally");
-  }
-
-  showMessage("✅ تم حفظ الاسم على هذا الجهاز.");
-});
+/* =========================
+   AUTHENTICATION
+========================= */
 
 async function initializeAuth() {
+
   try {
-    const {data,error} = await db.auth.getSession();
+
+    const {data,error} =
+      await db.auth.getSession();
+
     if(error) throw error;
 
     if(data.session?.user) {
+
       currentUser = data.session.user;
+
     } else {
-      const result = await db.auth.signInAnonymously();
+
+      const result =
+        await db.auth.signInAnonymously();
+
       if(result.error) throw result.error;
+
       currentUser = result.data.user;
     }
 
     await loadParts();
 
   } catch(error) {
+
     console.error(error);
-    showMessage("تعذر تسجيل الدخول. حاول تحديث الصفحة.",true);
+
+    showMessage(
+      "تعذر تسجيل الدخول. حاول تحديث الصفحة.",
+      true
+    );
   }
 }
 
+/* =========================
+   LOAD PARTS
+========================= */
+
 async function loadParts() {
+
   try {
+
     const {data,error} = await db
       .from("khatmah_parts")
-      .select("part_number,reader_name,status,user_id")
+      .select(
+        "part_number,reader_name,status,user_id"
+      )
       .order("part_number");
 
     if(error) throw error;
@@ -634,90 +799,157 @@ async function loadParts() {
     }
 
     parts = data;
+
     renderStats();
     renderParts();
 
   } catch(error) {
+
     console.error(error);
-    showMessage("تعذر تحميل الأجزاء. تأكد من الاتصال بالإنترنت.",true);
+
+    showMessage(
+      "تعذر تحميل الأجزاء. تأكد من الاتصال بالإنترنت.",
+      true
+    );
   }
 }
+
+/* =========================
+   STATISTICS
+========================= */
 
 function renderStats() {
-  const available = parts.filter(p=>p.status==="available").length;
-  const reserved = parts.filter(p=>p.status==="reserved").length;
-  const completed = parts.filter(p=>p.status==="completed").length;
 
-  document.getElementById("availableCount").textContent = available;
-  document.getElementById("reservedCount").textContent = reserved;
-  document.getElementById("completedCount").textContent = completed;
+  const available = parts.filter(
+    p => p.status === "available"
+  ).length;
 
-  document.getElementById("progressCount").textContent =
-    completed + " من 30 جزءًا";
+  const reserved = parts.filter(
+    p => p.status === "reserved"
+  ).length;
 
-  const percent = Math.round(completed / 30 * 100);
+  const completed = parts.filter(
+    p => p.status === "completed"
+  ).length;
 
-  document.getElementById("progressPercent").textContent =
-    percent + "%";
+  document.getElementById("availableCount")
+    .textContent = available;
 
-  document.getElementById("progressFill").style.width =
-    percent + "%";
+  document.getElementById("reservedCount")
+    .textContent = reserved;
+
+  document.getElementById("completedCount")
+    .textContent = completed;
+
+  document.getElementById("progressCount")
+    .textContent = completed + " من 30 جزءًا";
+
+  const percentage =
+    Math.round(completed / 30 * 100);
+
+  document.getElementById("progressPercent")
+    .textContent = percentage + "%";
+
+  document.getElementById("progressFill")
+    .style.width = percentage + "%";
 
   if(completed === 30) {
-    showMessage("🎉 الحمد لله، اكتملت ختمة القرآن الكريم. تقبل الله من الجميع.");
+    showMessage(
+      "🎉 الحمد لله، اكتملت ختمة القرآن الكريم. تقبل الله من الجميع."
+    );
   }
 }
 
+/* =========================
+   ELEMENT HELPERS
+========================= */
+
 function createElement(tag,className,text) {
+
   const el = document.createElement(tag);
-  if(className) el.className = className;
-  if(text !== undefined) el.textContent = text;
+
+  if(className) {
+    el.className = className;
+  }
+
+  if(text !== undefined) {
+    el.textContent = text;
+  }
+
   return el;
 }
 
 function makeButton(text,className,handler) {
-  const button = createElement("button",className,text);
+
+  const button =
+    createElement("button",className,text);
+
   button.type = "button";
+
   button.disabled = busy || !currentUser;
+
   button.addEventListener("click",handler);
+
   return button;
 }
 
+/* =========================
+   RENDER PARTS
+========================= */
+
 function renderParts() {
+
   container.replaceChildren();
 
   let filtered = parts;
 
   if(currentTab === "mine") {
-    filtered = parts.filter(p=>p.user_id === currentUser?.id);
-  }
 
-  if(currentTab === "completed") {
-    filtered = parts.filter(p=>p.status === "completed");
+    filtered = parts.filter(
+      p => p.user_id === currentUser?.id
+    );
+
+  } else if(currentTab === "completed") {
+
+    filtered = parts.filter(
+      p => p.status === "completed"
+    );
   }
 
   if(filtered.length === 0) {
+
     container.appendChild(
-      createElement("div","empty","لا توجد أجزاء في هذا القسم حاليًا.")
+      createElement(
+        "div",
+        "empty",
+        "لا توجد أجزاء في هذا القسم حاليًا."
+      )
     );
+
     return;
   }
 
   filtered.forEach(part=>{
-    const card = createElement("article","part-card");
+
+    const card =
+      createElement("article","part-card");
 
     card.appendChild(
       createElement("div","part-icon","۞")
     );
 
     card.appendChild(
-      createElement("div","part-title","الجزء " + part.part_number)
+      createElement(
+        "div",
+        "part-title",
+        "الجزء " + part.part_number
+      )
     );
 
     const statusText = {
-      available:"متاح",
-      reserved:"جاري القراءة",
-      completed:"تمت القراءة"
+      available:"🟢 متاح",
+      reserved:"⏳ جاري القراءة",
+      completed:"✅ تمت القراءة"
     };
 
     card.appendChild(
@@ -732,13 +964,19 @@ function renderParts() {
       createElement(
         "div",
         "reader",
-        part.reader_name ? "👤 " + part.reader_name : " "
+        part.reader_name
+          ? "👤 " + part.reader_name
+          : " "
       )
     );
 
-    const isMine = part.user_id === currentUser?.id;
+    const isMine =
+      part.user_id === currentUser?.id;
+
+    /* Available part */
 
     if(part.status === "available") {
+
       card.appendChild(
         makeButton(
           "حجز الجزء",
@@ -748,7 +986,10 @@ function renderParts() {
       );
     }
 
+    /* My reserved part */
+
     if(part.status === "reserved" && isMine) {
+
       card.appendChild(
         makeButton(
           "✅ أتممت القراءة",
@@ -766,7 +1007,10 @@ function renderParts() {
       );
     }
 
+    /* Completed part */
+
     if(part.status === "completed") {
+
       card.appendChild(
         createElement(
           "div",
@@ -777,24 +1021,39 @@ function renderParts() {
     }
 
     container.appendChild(card);
+
   });
 }
 
-async function runOperation(functionName,parameters) {
+/* =========================
+   DATABASE OPERATIONS
+========================= */
+
+async function runOperation(
+  functionName,
+  parameters
+) {
+
   if(busy || !currentUser) return;
 
   busy = true;
+
   renderParts();
   hideMessage();
 
   try {
-    const {data,error} = await db.rpc(functionName,parameters);
+
+    const {data,error} =
+      await db.rpc(functionName,parameters);
 
     if(error) throw error;
 
     if(data === true) {
+
       showMessage("✅ تمت العملية بنجاح.");
+
     } else {
+
       showMessage(
         "لم تتم العملية. ربما تغيرت حالة الجزء.",
         true
@@ -802,83 +1061,159 @@ async function runOperation(functionName,parameters) {
     }
 
   } catch(error) {
+
     console.error(error);
-    showMessage("حدث خطأ أثناء تنفيذ العملية.",true);
+
+    showMessage(
+      "حدث خطأ أثناء تنفيذ العملية.",
+      true
+    );
 
   } finally {
+
     busy = false;
+
     await loadParts();
   }
 }
 
+/* =========================
+   RESERVE PART
+========================= */
+
 async function reservePart(partNumber) {
+
   const name = nameInput.value.trim();
 
   if(name.length < 2 || name.length > 80) {
-    showMessage("اكتب اسمك أولًا من حرفين إلى 80 حرفًا.",true);
+
+    showMessage(
+      "اكتب اسمك أولًا من حرفين إلى 80 حرفًا.",
+      true
+    );
+
     nameInput.focus();
+
     return;
   }
 
-  try {
-    localStorage.setItem("khatmah_name",name);
-  } catch(e) {}
+  saveNameLocally(name);
 
-  await runOperation("reserve_part",{
-    p_part_number:partNumber,
-    p_reader_name:name
-  });
+  await runOperation(
+    "reserve_part",
+    {
+      p_part_number:partNumber,
+      p_reader_name:name
+    }
+  );
 }
+
+/* =========================
+   COMPLETE PART
+========================= */
 
 async function completePart(partNumber) {
-  if(!confirm("هل أتممت قراءة الجزء " + partNumber + "؟")) return;
 
-  await runOperation("complete_part",{
-    p_part_number:partNumber
-  });
+  const confirmed = confirm(
+    "هل أتممت قراءة الجزء " + partNumber + "؟"
+  );
+
+  if(!confirmed) return;
+
+  await runOperation(
+    "complete_part",
+    {
+      p_part_number:partNumber
+    }
+  );
 }
+
+/* =========================
+   CANCEL RESERVATION
+========================= */
 
 async function cancelPart(partNumber) {
-  if(!confirm("هل تريد إلغاء حجز الجزء " + partNumber + "؟")) return;
 
-  await runOperation("cancel_part",{
-    p_part_number:partNumber
-  });
+  const confirmed = confirm(
+    "هل تريد إلغاء حجز الجزء " + partNumber + "؟"
+  );
+
+  if(!confirmed) return;
+
+  await runOperation(
+    "cancel_part",
+    {
+      p_part_number:partNumber
+    }
+  );
 }
 
-document.querySelectorAll(".tab").forEach(button=>{
-  button.addEventListener("click",()=>{
-    document.querySelectorAll(".tab").forEach(tab=>{
-      tab.classList.remove("active");
+/* =========================
+   TABS
+========================= */
+
+document.querySelectorAll(".tab")
+  .forEach(button=>{
+
+    button.addEventListener("click",()=>{
+
+      document.querySelectorAll(".tab")
+        .forEach(tab=>{
+          tab.classList.remove("active");
+        });
+
+      button.classList.add("active");
+
+      currentTab = button.dataset.tab;
+
+      renderParts();
+
     });
-
-    button.classList.add("active");
-    currentTab = button.dataset.tab;
-    renderParts();
   });
-});
 
-document.getElementById("shareButton").addEventListener("click",()=>{
-  const text =
-    "🕌 ختمة القرآن الكريم\n" +
-    "مسجد صلاح الدين الأيوبي\n\n" +
-    "شارك معنا في ختمة القرآن الكريم:\n" +
-    window.location.href;
+/* =========================
+   WHATSAPP SHARING
+========================= */
 
-  window.open(
-    "https://wa.me/?text=" + encodeURIComponent(text),
-    "_blank",
-    "noopener,noreferrer"
-  );
-});
+document.getElementById("shareButton")
+  .addEventListener("click",()=>{
+
+    const text =
+      "🕌 ختمة القرآن الكريم\n" +
+      "مسجد صلاح الدين الأيوبي\n\n" +
+      "شارك معنا في ختمة القرآن الكريم:\n" +
+      window.location.href;
+
+    const url =
+      "https://wa.me/?text=" +
+      encodeURIComponent(text);
+
+    window.open(
+      url,
+      "_blank",
+      "noopener,noreferrer"
+    );
+
+  });
+
+/* =========================
+   AUTO REFRESH
+========================= */
 
 setInterval(()=>{
+
   if(currentUser && !busy && !document.hidden) {
     loadParts();
   }
+
 },8000);
 
+/* =========================
+   START APPLICATION
+========================= */
+
 initializeAuth();
+
 </script>
 
 </body>
