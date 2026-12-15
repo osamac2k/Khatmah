@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#104b3b">
+
 <title>ختمة القرآن الكريم | مسجد صلاح الدين الأيوبي</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -368,12 +369,20 @@ footer {
 
 <script>
 
-const URL = "https://cpgyzlbyjmmpkvatomyd.supabase.co";
+/* SUPABASE CONFIGURATION */
 
-const KEY =
+const SUPABASE_URL =
+    "https://cpgyzlbyjmmpkvatomyd.supabase.co";
+
+const SUPABASE_KEY =
     "sb_publishable_bMykIr0-vsilkqNxhslKFQ_WuhWdhur";
 
-const db = window.supabase.createClient(URL, KEY);
+const db = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
+
+/* APPLICATION STATE */
 
 let user = null;
 let series = [];
@@ -384,11 +393,17 @@ let busy = false;
 
 const $ = id => document.getElementById(id);
 
-const saved = localStorage.getItem("khatmah_name");
+try {
+    const saved = localStorage.getItem("khatmah_name");
 
-if (saved) {
-    $("readerName").value = saved;
+    if (saved) {
+        $("readerName").value = saved;
+    }
+} catch (error) {
+    console.warn("Local storage unavailable");
 }
+
+/* MESSAGES */
 
 function msg(text, error = false) {
     $("message").textContent = text;
@@ -397,18 +412,20 @@ function msg(text, error = false) {
 }
 
 function el(tag, text, cls) {
-    const e = document.createElement(tag);
+    const element = document.createElement(tag);
 
     if (text !== undefined) {
-        e.textContent = text;
+        element.textContent = text;
     }
 
     if (cls) {
-        e.className = cls;
+        element.className = cls;
     }
 
-    return e;
+    return element;
 }
+
+/* AUTHENTICATION */
 
 async function start() {
     try {
@@ -437,6 +454,8 @@ async function start() {
         );
     }
 }
+
+/* LOAD SERIES */
 
 async function refreshSeries() {
 
@@ -496,6 +515,8 @@ async function refreshSeries() {
     await load();
 }
 
+/* LOAD PARTS */
+
 async function load() {
 
     if (!selected || busy) return;
@@ -541,6 +562,8 @@ async function load() {
 
     render();
 }
+
+/* RENDER PARTS */
 
 function render() {
 
@@ -628,6 +651,8 @@ function render() {
     });
 }
 
+/* RESERVE PART */
+
 async function reserve(number) {
 
     const name = $("readerName").value.trim();
@@ -640,7 +665,11 @@ async function reserve(number) {
         return;
     }
 
-    localStorage.setItem("khatmah_name", name);
+    try {
+        localStorage.setItem("khatmah_name", name);
+    } catch (error) {
+        console.warn("Could not save name");
+    }
 
     await act(
         "reserve_part_v2",
@@ -649,6 +678,8 @@ async function reserve(number) {
         name
     );
 }
+
+/* DATABASE OPERATIONS */
 
 async function act(functionName, number, confirmFirst, name) {
 
@@ -706,10 +737,14 @@ async function act(functionName, number, confirmFirst, name) {
     }
 }
 
+/* CHANGE SERIES */
+
 $("series").onchange = async () => {
     selected = Number($("series").value);
     await load();
 };
+
+/* TABS */
 
 document.querySelectorAll("[data-tab]").forEach(button => {
 
@@ -727,10 +762,14 @@ document.querySelectorAll("[data-tab]").forEach(button => {
     };
 });
 
+/* WHATSAPP SHARING */
+
 $("share").onclick = () => {
 
     const s =
         series.find(x => x.khatmah_id === selected);
+
+    if (!s) return;
 
     const link =
         location.origin +
@@ -749,11 +788,15 @@ $("share").onclick = () => {
     );
 };
 
+/* AUTO REFRESH */
+
 setInterval(() => {
     if (user && !busy && !document.hidden) {
         refreshSeries();
     }
 }, 12000);
+
+/* START */
 
 start();
 
