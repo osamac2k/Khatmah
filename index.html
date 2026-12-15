@@ -1,920 +1,926 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
+
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ختمة القرآن الكريم الجماعية</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      padding: 0 0 95px 0;
-      font-family: Tahoma, Arial, sans-serif;
-      background: #f3f7f5;
-      color: #1e293b;
-    }
-    header {
-      background: linear-gradient(135deg, #064e3b, #0f766e);
-      color: #fff;
-      padding: 16px;
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.12);
-    }
-    .container { max-width: 820px; margin: 0 auto; }
-    .top-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-    h1 { margin: 0; font-size: 22px; cursor: pointer; }
-    .sub { font-size: 12px; color: #a7f3d0; margin-top: 4px; }
-    .btn-reset {
-      background: rgba(255,255,255,0.16);
-      color: #fff;
-      border: 1px solid rgba(255,255,255,0.3);
-      border-radius: 10px;
-      padding: 8px 12px;
-      font-size: 13px;
-      cursor: pointer;
-    }
-    .stats-box {
-      margin-top: 14px;
-      background: rgba(0,0,0,0.22);
-      border-radius: 14px;
-      padding: 12px;
-    }
-    .prog-label { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 6px; }
-    .prog-track { width: 100%; height: 10px; background: rgba(0,0,0,0.35); border-radius: 999px; overflow: hidden; }
-    .prog-fill { height: 100%; width: 0%; background: #34d399; transition: width 0.3s ease; }
-    .counts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; text-align: center; }
-    .count-card { background: rgba(255,255,255,0.1); border-radius: 10px; padding: 8px 4px; font-size: 12px; }
-    .count-card strong { display: block; font-size: 17px; margin-top: 2px; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 
-    .filters { display: flex; gap: 8px; overflow-x: auto; padding: 14px 16px 6px; }
-    .filter-btn {
-      border: 1px solid #cbd5e1;
-      background: #fff;
-      color: #334155;
-      padding: 7px 14px;
-      border-radius: 999px;
-      font-size: 13px;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-    .filter-btn.active { background: #047857; color: #fff; border-color: #047857; font-weight: bold; }
+<title>ختمة القرآن الكريم | مسجد صلاح الدين الأيوبي</title>
 
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      padding: 8px 16px 16px;
-    }
-    @media (min-width: 600px) {
-      .grid { grid-template-columns: repeat(5, 1fr); }
-    }
-    .juz-card {
-      background: #fff;
-      border: 2px solid #e2e8f0;
-      border-radius: 14px;
-      padding: 12px;
-      text-align: right;
-      cursor: pointer;
-      min-height: 98px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .juz-card.reading { background: #fffbeb; border-color: #f59e0b; }
-    .juz-card.completed { background: #ecfdf5; border-color: #10b981; }
-    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
-    .num-badge {
-      background: #065f46;
-      color: #fff;
-      font-size: 12px;
-      font-weight: bold;
-      width: 24px;
-      height: 24px;
-      border-radius: 7px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .status-tag { font-size: 11px; padding: 2px 7px; border-radius: 999px; background: #f1f5f9; color: #475569; }
-    .juz-card.reading .status-tag { background: #fef3c7; color: #92400e; font-weight: bold; }
-    .juz-card.completed .status-tag { background: #059669; color: #fff; font-weight: bold; }
-    .juz-title { font-weight: bold; font-size: 14px; margin-top: 8px; }
-    .reader-name { font-size: 12px; color: #0f172a; margin-top: 4px; font-weight: bold; word-break: break-word; }
-    .hint-text { font-size: 11px; color: #94a3b8; margin-top: 4px; }
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-    .bottom-bar {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: #fff;
-      border-top: 1px solid #e2e8f0;
-      padding: 10px 16px;
-      display: flex;
-      gap: 8px;
-      z-index: 20;
-    }
-    .wa-btn {
-      flex: 1;
-      background: #16a34a;
-      color: #fff;
-      border: none;
-      border-radius: 12px;
-      padding: 12px;
-      font-size: 14px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-    .copy-btn {
-      background: #f1f5f9;
-      color: #1e293b;
-      border: 1px solid #cbd5e1;
-      border-radius: 12px;
-      padding: 12px 14px;
-      font-size: 13px;
-      font-weight: bold;
-      cursor: pointer;
+<style>
+
+:root {
+    --green: #176b4a;
+    --dark: #104532;
+    --gold: #c7a34b;
+    --background: #f5f7f2;
+    --white: #ffffff;
+    --orange: #e8a33e;
+    --blue: #2878b8;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Tahoma, Arial, sans-serif;
+    background: var(--background);
+    color: #26382e;
+}
+
+header {
+    background: linear-gradient(135deg, #104532, #21815b);
+    color: white;
+    text-align: center;
+    padding: 35px 15px;
+    border-bottom: 5px solid var(--gold);
+}
+
+header h1 {
+    margin: 10px 0;
+    font-size: 28px;
+}
+
+header h2 {
+    font-size: 18px;
+    font-weight: normal;
+    color: #f4d98c;
+}
+
+header p {
+    font-size: 14px;
+    opacity: .9;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 20px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.stat {
+    background: white;
+    padding: 20px 8px;
+    border-radius: 14px;
+    text-align: center;
+    box-shadow: 0 3px 12px #00000010;
+}
+
+.stat strong {
+    display: block;
+    font-size: 29px;
+    color: var(--green);
+}
+
+.stat span {
+    font-size: 13px;
+}
+
+.progress-container {
+    background: white;
+    padding: 20px;
+    border-radius: 14px;
+    margin-bottom: 25px;
+}
+
+.progress-bar {
+    background: #e5e9e4;
+    height: 18px;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    background: linear-gradient(90deg, #21815b, #c7a34b);
+    height: 100%;
+    width: 0;
+    transition: width .4s;
+}
+
+.progress-text {
+    text-align: center;
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+.name-box {
+    background: white;
+    padding: 20px;
+    border-radius: 14px;
+    margin-bottom: 25px;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #ccc;
+    border-radius: 9px;
+    font-size: 16px;
+    margin-top: 10px;
+    font-family: inherit;
+}
+
+.tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.tab {
+    flex: 1;
+    min-width: 100px;
+    padding: 13px;
+    border: none;
+    border-radius: 10px;
+    background: #e5ebe5;
+    cursor: pointer;
+    font-weight: bold;
+    font-family: inherit;
+}
+
+.tab.active {
+    background: var(--green);
+    color: white;
+}
+
+.parts {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 15px;
+}
+
+.card {
+    background: white;
+    border-radius: 15px;
+    padding: 22px;
+    text-align: center;
+    box-shadow: 0 3px 12px #00000010;
+    border-top: 5px solid var(--green);
+}
+
+.card.reserved {
+    border-top-color: var(--orange);
+}
+
+.card.completed {
+    border-top-color: var(--blue);
+}
+
+.part-number {
+    font-size: 23px;
+    font-weight: bold;
+    color: var(--dark);
+    margin-bottom: 15px;
+}
+
+.status {
+    display: inline-block;
+    padding: 7px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+.available-status {
+    background: #e0f3e8;
+    color: #146b42;
+}
+
+.reserved-status {
+    background: #fff0d7;
+    color: #995900;
+}
+
+.completed-status {
+    background: #dceeff;
+    color: #175a91;
+}
+
+.reader {
+    font-size: 14px;
+    margin: 12px 0;
+    overflow-wrap: anywhere;
+}
+
+button {
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.action {
+    border: none;
+    border-radius: 9px;
+    padding: 12px;
+    width: 100%;
+    font-weight: bold;
+    margin-top: 8px;
+    color: white;
+    background: var(--green);
+}
+
+.action.complete {
+    background: var(--blue);
+}
+
+.action.cancel {
+    background: #b44c43;
+}
+
+.action:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.empty {
+    text-align: center;
+    background: white;
+    padding: 35px;
+    border-radius: 14px;
+    grid-column: 1 / -1;
+}
+
+.share {
+    display: block;
+    width: 100%;
+    background: #25d366;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    border: none;
+    border-radius: 12px;
+    font-weight: bold;
+    margin-top: 25px;
+}
+
+.message {
+    display: none;
+    padding: 14px;
+    margin-bottom: 18px;
+    border-radius: 10px;
+    background: #e2f0e8;
+    color: #164b32;
+    text-align: center;
+}
+
+.message.error {
+    background: #ffe7e7;
+    color: #a12121;
+}
+
+footer {
+    text-align: center;
+    padding: 30px 15px;
+    font-size: 13px;
+    color: #777;
+}
+
+@media(max-width:600px) {
+    header h1 {
+        font-size: 23px;
     }
 
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.55);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 50;
+    .container {
+        padding: 12px;
     }
-    .modal-backdrop.show { display: flex; }
-    .modal-box {
-      background: #fff;
-      width: 100%;
-      max-width: 380px;
-      border-radius: 16px;
-      padding: 18px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
-    }
-    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-    .modal-head h3 { margin: 0; font-size: 17px; color: #064e3b; }
-    .close-x { background: none; border: none; font-size: 22px; cursor: pointer; color: #64748b; }
-    .input-name {
-      width: 100%;
-      padding: 10px 12px;
-      border: 2px solid #cbd5e1;
-      border-radius: 10px;
-      font-size: 14px;
-      margin: 8px 0 14px;
-    }
-    .action-btn {
-      width: 100%;
-      padding: 11px;
-      border: none;
-      border-radius: 10px;
-      font-size: 14px;
-      font-weight: bold;
-      cursor: pointer;
-      margin-bottom: 8px;
-    }
-    .btn-primary { background: #047857; color: #fff; }
-    .btn-success { background: #16a34a; color: #fff; }
-    .btn-warn { background: #fef3c7; color: #92400e; }
-    .btn-danger { background: #fee2e2; color: #b91c1c; }
-    .btn-muted { background: #f1f5f9; color: #334155; }
 
-    .toast {
-      position: fixed;
-      top: 75px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #0f172a;
-      color: #fff;
-      padding: 8px 16px;
-      border-radius: 999px;
-      font-size: 13px;
-      display: none;
-      z-index: 60;
+    .stats {
+        gap: 7px;
     }
-    .toast.show { display: block; }
-  </style>
+
+    .stat {
+        padding: 14px 5px;
+    }
+
+    .stat strong {
+        font-size: 24px;
+    }
+
+    .parts {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .card {
+        padding: 15px 9px;
+    }
+
+    .part-number {
+        font-size: 19px;
+    }
+
+    .action {
+        font-size: 12px;
+    }
+}
+
+</style>
 </head>
+
 <body>
 
-  <header>
-    <div class="container">
-      <div class="top-row">
-        <div>
-          <h1 id="khatmahTitle" onclick="editTitle()">📖 ختمة القرآن الكريم ✎</h1>
-          <div id="syncStatus" class="sub">جاهز للاستخدام والمشاركة</div>
+<header>
+    <div style="font-size:40px">🕌</div>
+
+    <h1>ختمة القرآن الكريم</h1>
+
+    <h2>مسجد صلاح الدين الأيوبي</h2>
+
+    <p>معًا نختم كتاب الله الكريم</p>
+</header>
+
+<main class="container">
+
+    <div id="message" class="message" role="status" aria-live="polite"></div>
+
+    <section class="stats">
+
+        <div class="stat">
+            <strong id="availableCount">0</strong>
+            <span>جزء متاح</span>
         </div>
-        <button type="button" class="btn-reset" onclick="openReset()">🔄 ختمة جديدة</button>
-      </div>
 
-      <div class="stats-box">
-        <div class="prog-label">
-          <span>نسبة الإنجاز</span>
-          <span id="progressText">0 / 30 جزء (0%)</span>
+        <div class="stat">
+            <strong id="reservedCount">0</strong>
+            <span>جاري القراءة</span>
         </div>
-        <div class="prog-track">
-          <div id="progressBar" class="prog-fill"></div>
+
+        <div class="stat">
+            <strong id="completedCount">0</strong>
+            <span>جزء مكتمل</span>
         </div>
-        <div class="counts">
-          <div class="count-card">متاح<strong id="countAvailable">30</strong></div>
-          <div class="count-card">جاري القراءة<strong id="countReading">0</strong></div>
-          <div class="count-card">تمت القراءة<strong id="countCompleted">0</strong></div>
+
+    </section>
+
+    <section class="progress-container">
+
+        <h3>📖 تقدم الختمة</h3>
+
+        <div class="progress-bar">
+            <div id="progressFill" class="progress-fill"></div>
         </div>
-      </div>
-    </div>
-  </header>
 
-  <div class="container">
-    <div class="filters">
-      <button type="button" class="filter-btn active" id="filter-all" onclick="setFilter('all')">الكل (30)</button>
-      <button type="button" class="filter-btn" id="filter-available" onclick="setFilter('available')">المتاح</button>
-      <button type="button" class="filter-btn" id="filter-reading" onclick="setFilter('reading')">جاري القراءة</button>
-      <button type="button" class="filter-btn" id="filter-completed" onclick="setFilter('completed')">المكتمل ✅</button>
-    </div>
+        <div id="progressText" class="progress-text">
+            0% من الختمة
+        </div>
 
-    <div id="juzGrid" class="grid"></div>
-  </div>
+    </section>
 
-  <div class="bottom-bar">
-    <button type="button" class="wa-btn" onclick="shareWhatsApp()">مشاركة التقرير على واتساب</button>
-    <button type="button" class="copy-btn" onclick="copySummary()">📋 نسخ</button>
-  </div>
+    <section class="name-box">
 
-  <div id="juzModal" class="modal-backdrop">
-    <div class="modal-box">
-      <div class="modal-head">
-        <h3 id="modalTitle">الجزء الأول</h3>
-        <button type="button" class="close-x" onclick="closeJuzModal()">&times;</button>
-      </div>
-      <div id="modalBody"></div>
-    </div>
-  </div>
+        <label for="readerName">
+            <strong>👤 اسمك في الختمة</strong>
+        </label>
 
-  <div id="resetModal" class="modal-backdrop">
-    <div class="modal-box">
-      <div class="modal-head">
-        <h3>⚠️ بدء ختمة جديدة؟</h3>
-        <button type="button" class="close-x" onclick="closeReset()">&times;</button>
-      </div>
-      <p style="font-size:14px;color:#475569;margin-top:0;">سيتم تصفير جميع الأجزاء ومسح أسماء القراء الحاليين. هل أنت متأكد؟</p>
-      <button type="button" class="action-btn btn-danger" onclick="confirmReset()">نعم، صفّر الختمة</button>
-      <button type="button" class="action-btn btn-muted" onclick="closeReset()">إلغاء</button>
-    </div>
-  </div>
+        <input
+            id="readerName"
+            type="text"
+            maxlength="80"
+            placeholder="اكتب اسمك هنا"
+            autocomplete="name"
+        >
 
-  <div id="toast" class="toast"></div>
+        <p style="font-size:12px;color:#777">
+            اكتب اسمك مرة واحدة، وهيظهر بجانب الأجزاء اللي تحجزها.
+        </p>
 
-  <script>
-    var JUZ_NAMES = [
-      "الجزء الأول", "الجزء الثاني", "الجزء الثالث", "الجزء الرابع", "الجزء الخامس",
-      "الجزء السادس", "الجزء السابع", "الجزء الثامن", "الجزء التاسع", "الجزء العاشر",
-      "الجزء الحادي عشر", "الجزء الثاني عشر", "الجزء الثالث عشر", "الجزء الرابع عشر", "الجزء الخامس عشر",
-      "الجزء السادس عشر", "الجزء السابع عشر", "الجزء الثامن عشر", "الجزء التاسع عشر", "الجزء العشرون",
-      "الجزء الحادي والعشرون", "الجزء الثاني والعشرون", "الجزء الثالث والعشرون", "الجزء الرابع والعشرون", "الجزء الخامس والعشرون",
-      "الجزء السادس والعشرون", "الجزء السابع والعشرون", "الجزء الثامن والعشرون", "الجزء التاسع والعشرون", "الجزء الثلاثون"
-    ];
+    </section>
 
-    var STORAGE_KEY = "khatmah_standalone_v1";
-    var API_URL = "https://jsonblob.com/api/jsonBlob";
-    var params = new URLSearchParams(window.location.search);
-    var blobId = params.get("id") || localStorage.getItem(STORAGE_KEY + "_id");
+    <nav class="tabs" aria-label="أقسام الختمة">
 
-    function defaultState() {
-      var list = [];
-      for (var i = 0; i < 30; i++) {
-        list.push({ number: i + 1, status: "available", reader: "" });
-      }
-      return { title: "📖 ختمة القرآن الكريم", parts: list };
-    }
+        <button type="button" class="tab active" data-tab="all">
+            📖 كل الأجزاء
+        </button>
 
-    var state = defaultState();
-    var currentFilter = "all";
-    var activeIndex = null;
+        <button type="button" class="tab" data-tab="mine">
+            ⏳ حجوزاتي
+        </button>
 
-    function showToast(text) {
-      var el = document.getElementById("toast");
-      el.textContent = text;
-      el.className = "toast show";
-      setTimeout(function () { el.className = "toast"; }, 2200);
-    }
+        <button type="button" class="tab" data-tab="completed">
+            ✅ المكتملة
+        </button>
 
-    function setSyncText(msg) {
-      var el = document.getElementById("syncStatus");
-      if (el) el.textContent = msg;
-    }
+    </nav>
 
-    function renderGrid() {
-      var grid = document.getElementById("juzGrid");
-      if (!grid) return;
+    <section id="partsContainer" class="parts" aria-live="polite">
+        <div class="empty">جاري تحميل أجزاء الختمة...</div>
+    </section>
 
-      var completed = 0;
-      var reading = 0;
-      for (var i = 0; i < state.parts.length; i++) {
-        if (state.parts[i].status === "completed") completed++;
-        else if (state.parts[i].status === "reading") reading++;
-      }
-      var available = 30 - completed - reading;
-      var pct = Math.round((completed / 30) * 100);
+    <button type="button" class="share" id="shareButton">
+        📲 مشاركة الختمة على WhatsApp
+    </button>
 
-      document.getElementById("khatmahTitle").textContent = state.title + " ✎";
-      document.getElementById("countAvailable").textContent = available;
-      document.getElementById("countReading").textContent = reading;
-      document.getElementById("countCompleted").textContent = completed;
-      document.getElementById("progressText").textContent = completed + " / 30 جزء (" + pct + "%)";
-      document.getElementById("progressBar").style.width = pct + "%";
+</main>
 
-      var html = "";
-      for (var j = 0; j < state.parts.length; j++) {
-        var part = state.parts[j];
-        if (currentFilter !== "all" && part.status !== currentFilter) continue;
+<footer>
+    صدقة جارية، نسأل الله القبول من الجميع
+</footer>
 
-        var extraClass = "";
-        var badgeText = "متاح";
-        var bottomInfo = '<div class="hint-text">اضغط للحجز</div>';
+<script>
 
-        if (part.status === "reading") {
-          extraClass = " reading";
-          badgeText = "⏳ جاري القراءة";
-          bottomInfo = '<div class="reader-name">👤 ' + escapeText(part.reader) + '</div>';
-        } else if (part.status === "completed") {
-          extraClass = " completed";
-          badgeText = "✅ تمت القراءة";
-          bottomInfo = '<div class="reader-name">👤 ' + escapeText(part.reader) + '</div>';
+// Supabase configuration
+
+const SUPABASE_URL =
+    "https://cpgyzlbyjmmpkvatomyd.supabase.co";
+
+const SUPABASE_KEY =
+    "sb_publishable_bMykIr0-vsilkqNxhslKFQ_WuhWdhur";
+
+const db = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY,
+    {
+        auth: {
+            persistSession: true,
+            autoRefreshToken: true
         }
-
-        html += '<button type="button" class="juz-card' + extraClass + '" onclick="openJuz(' + j + ')">' +
-          '<div class="card-top"><span class="num-badge">' + part.number + '</span><span class="status-tag">' + badgeText + '</span></div>' +
-          '<div><div class="juz-title">' + JUZ_NAMES[j] + '</div>' + bottomInfo + '</div>' +
-          '</button>';
-      }
-      grid.innerHTML = html;
     }
+);
 
-    function setFilter(filterName) {
-      currentFilter = filterName;
-      var names = ["all", "available", "reading", "completed"];
-      for (var i = 0; i < names.length; i++) {
-        var b = document.getElementById("filter-" + names[i]);
-        b.className = (names[i] === filterName) ? "filter-btn active" : "filter-btn";
-      }
-      renderGrid();
-    }
+// Application state
 
-    function openJuz(idx) {
-      activeIndex = idx;
-      var part = state.parts[idx];
-      var savedName = localStorage.getItem(STORAGE_KEY + "_reader") || "";
-      document.getElementById("modalTitle").textContent = JUZ_NAMES[idx] + " (رقم " + part.number + ")";
-      var body = document.getElementById("modalBody");
+let currentUser = null;
+let parts = [];
+let currentTab = "all";
+let busy = false;
 
-      if (part.status === "available") {
-        body.innerHTML =
-          '<label style="font-size:13px;font-weight:bold;">اكتب اسمك لحجز الجزء:</label>' +
-          '<input id="readerNameInput" type="text" class="input-name" value="' + escapeText(savedName) + '" placeholder="مثال: أسامة حسن" />' +
-          '<button type="button" class="action-btn btn-primary" onclick="reservePart()">📖 حجز الجزء والبدء في القراءة</button>';
-      } else if (part.status === "reading") {
-        body.innerHTML =
-          '<p style="font-size:14px;background:#fffbeb;padding:10px;border-radius:10px;">القارئ الحالي: <strong>' + escapeText(part.reader) + '</strong></p>' +
-          '<button type="button" class="action-btn btn-success" onclick="completePart()">✅ تمت القراءة بحمد الله</button>' +
-          '<button type="button" class="action-btn btn-danger" onclick="releasePart()">إلغاء الحجز وإتاحته</button>';
-      } else {
-        body.innerHTML =
-          '<p style="font-size:14px;background:#ecfdf5;padding:10px;border-radius:10px;">أتمّ القراءة: <strong>' + escapeText(part.reader) + '</strong></p>' +
-          '<button type="button" class="action-btn btn-warn" onclick="backToReadingPart()">تراجع إلى جاري القراءة</button>' +
-          '<button type="button" class="action-btn btn-muted" onclick="releasePart()">إلغاء وتفريغ الجزء</button>';
-      }
+const container = document.getElementById("partsContainer");
+const nameInput = document.getElementById("readerName");
+const messageBox = document.getElementById("message");
 
-      document.getElementById("juzModal").className = "modal-backdrop show";
-    }
+nameInput.value = localStorage.getItem("khatmah_name") || "";
 
-    function closeJuzModal() {
-      document.getElementById("juzModal").className = "modal-backdrop";
-    }
+nameInput.addEventListener("input", () => {
+    localStorage.setItem(
+        "khatmah_name",
+        nameInput.value
+    );
+});
 
-    function reservePart() {
-      var input = document.getElementById("readerNameInput");
-      var name = input ? input.value.trim() : "";
-      if (!name) {
-        showToast("من فضلك اكتب اسمك أولاً");
-        return;
-      }
-      localStorage.setItem(STORAGE_KEY + "_reader", name);
-      state.parts[activeIndex].status = "reading";
-      state.parts[activeIndex].reader = name;
-      closeJuzModal();
-      persistState();
-      showToast("تم حجز " + JUZ_NAMES[activeIndex]);
-    }
+// Messages
 
-    function completePart() {
-      state.parts[activeIndex].status = "completed";
-      closeJuzModal();
-      persistState();
-      showToast("تقبل الله! تم إتمام " + JUZ_NAMES[activeIndex]);
-    }
+function showMessage(text, isError = false) {
+    messageBox.textContent = text;
+    messageBox.className = isError
+        ? "message error"
+        : "message";
 
-    function backToReadingPart() {
-      state.parts[activeIndex].status = "reading";
-      closeJuzModal();
-      persistState();
-    }
+    messageBox.style.display = "block";
+}
 
-    function releasePart() {
-      state.parts[activeIndex].status = "available";
-      state.parts[activeIndex].reader = "";
-      closeJuzModal();
-      persistState();
-      showToast("تم إتاحة الجزء");
-    }
+function hideMessage() {
+    messageBox.style.display = "none";
+}
 
-    function editTitle() {
-      var nextTitle = prompt("اكتب عنوان الختمة:", state.title);
-      if (nextTitle && nextTitle.trim()) {
-        state.title = nextTitle.trim();
-        persistState();
-      }
-    }
+// Anonymous authentication
 
-    function openReset() {
-      document.getElementById("resetModal").className = "modal-backdrop show";
-    }
+async function initializeAuth() {
 
-    function closeReset() {
-      document.getElementById("resetModal").className = "modal-backdrop";
-    }
+    try {
 
-    function confirmReset() {
-      state = defaultState();
-      closeReset();
-      persistState();
-      showToast("تم بدء ختمة جديدة");
-    }
+        const { data, error } = await db.auth.getSession();
 
-    function buildSummary() {
-      var completed = [];
-      var reading = [];
-      var available = [];
-      for (var i = 0; i < state.parts.length; i++) {
-        var p = state.parts[i];
-        if (p.status === "completed") completed.push(p);
-        else if (p.status === "reading") reading.push(p);
-        else available.push(p.number);
-      }
+        if (error) throw error;
 
-      var text = "*" + state.title + "*\n";
-      text += "الإنجاز: " + completed.length + " من 30 جزء\n\n";
-      if (available.length > 0) {
-        text += "الأجزاء المتاحة (" + available.length + "):\n" + available.join(" - ") + "\n\n";
-      }
-      if (reading.length > 0) {
-        text += "جاري القراءة:\n";
-        for (var r = 0; r < reading.length; r++) {
-          text += "• جزء " + reading[r].number + ": " + reading[r].reader + "\n";
-        }
-        text += "\n";
-      }
-      if (completed.length > 0) {
-        text += "تمت القراءة:\n";
-        for (var c = 0; c < completed.length; c++) {
-          text += "• جزء " + completed[c].number + ": " + completed[c].reader + "\n";
-        }
-        text += "\n";
-      }
-      text += "الرابط:\n" + window.location.href;
-      return text;
-    }
-
-    function shareWhatsApp() {
-      var url = "https://wa.me/?text=" + encodeURIComponent(buildSummary());
-      window.open(url, "_blank");
-    }
-
-    function copySummary() {
-      var text = buildSummary();
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(function () {
-          showToast("تم نسخ التقرير 📋");
-        });
-      }
-    }
-
-    function escapeText(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    function persistState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      renderGrid();
-      if (!blobId) return;
-      setSyncText("جاري الحفظ...");
-      fetch(API_URL + "/" + blobId, {
-        method: "PUT",
-        headers: { "Content-Type": "application/json", "Accept": "application/json" },
-        body: JSON.stringify(state)
-      }).then(function () {
-        setSyncText("تم الحفظ والمزامنة ✓");
-      }).catch(function () {
-        setSyncText("محفوظ على جهازك");
-      });
-    }
-
-    function loadCloud() {
-      var cached = localStorage.getItem(STORAGE_KEY);
-      if (cached) {
-        try {
-          var parsed = JSON.parse(cached);
-          if (parsed && parsed.parts && parsed.parts.length === 30) state = parsed;
-        } catch (e) {}
-      }
-      renderGrid();
-
-      if (!blobId) {
-        fetch(API_URL, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", "Accept": "application/json" },
-          body: JSON.stringify(state)
-        }).then(function (res) {
-          var loc = res.headers.get("Location") || res.headers.get("x-jsonblob");
-          if (loc) {
-            blobId = loc.split("/").pop();
-            localStorage.setItem(STORAGE_KEY + "_id", blobId);
-            var u = new URL(window.location.href);
-            u.searchParams.set("id", blobId);
-            window.history.replaceState({}, "", u.toString());
-          }
-          setSyncText("متصل وجاهز للمشاركة");
-        }).catch(function () {
-          setSyncText("يعمل محلياً على جهازك");
-        });
-      } else {
-        localStorage.setItem(STORAGE_KEY + "_id", blobId);
-        fetch(API_URL + "/" + blobId, { headers: { "Accept": "application/json" } })
-          .then(function (res) { return res.json(); })
-          .then(function (remote) {
-            if (remote && remote.parts && remote.parts.length === 30) {
-              state = remote;
-              localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-              renderGrid();
-            }
-            setSyncText("متصل ومُزامن ✓");
-          }).catch(function () {
-            setSyncText("يعمل محلياً");
-          });
-      }
-    }
-
-    renderGrid();
-    loadCloud();
-  </script>
-</body>
-</html>
- {}
-      }
-      render();
-
-      try {
-        if (!blobId) {
-          const res = await fetch(API_URL, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-            body: JSON.stringify(state)
-          });
-          if (res.ok) {
-            const locationHeader = res.headers.get('Location') || res.headers.get('x-jsonblob');
-            if (locationHeader) {
-              blobId = locationHeader.split('/').pop();
-              localStorage.setItem(STORAGE_KEY + '_blob', blobId);
-              const newUrl = new URL(window.location.href);
-              newUrl.searchParams.set('id', blobId);
-              window.history.replaceState({}, '', newUrl);
-            }
-            setSyncUI('ok', 'متصل ومُزامن لحظياً مع الجروب');
-          } else {
-            setSyncUI('ok', 'يعمل محلياً على جهازك');
-          }
+        if (data.session?.user) {
+            currentUser = data.session.user;
         } else {
-          localStorage.setItem(STORAGE_KEY + '_blob', blobId);
-          await fetchRemoteState();
-        }
-      } catch (err) {
-        setSyncUI('err', 'يعمل محلياً (تحقق من الاتصال للمزامنة)');
-      }
 
-      setInterval(() => {
-        if (blobId && document.visibilityState === 'visible') {
-          fetchRemoteState(true);
-        }
-      }, 5000);
-    }
+            const result = await db.auth.signInAnonymously();
 
-    async function fetchRemoteState(silent = false) {
-      if (!blobId) return;
-      try {
-        const res = await fetch(`${API_URL}/${blobId}`, { headers: { 'Accept': 'application/json' } });
-        if (res.ok) {
-          const remote = await res.json();
-          if (isValidState(remote)) {
-            if (JSON.stringify(remote) !== JSON.stringify(state)) {
-              state = remote;
-              localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-              render();
-            }
-            if (!silent) setSyncUI('ok', 'متصل ومُزامن لحظياً مع الجروب');
-          }
-        }
-      } catch (e) {
-        if (!silent) setSyncUI('err', 'تعذر تحديث البيانات من السحابة');
-      }
-    }
+            if (result.error) throw result.error;
 
-    async function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      render();
-      if (!blobId) return;
-      setSyncUI('syncing', 'جاري حفظ التحديث...');
-      try {
-        await fetch(`${API_URL}/${blobId}`, {
-          method: 'PUT',
-          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify(state)
-        });
-        setSyncUI('ok', 'تم الحفظ والمزامنة مع الجروب ✓');
-      } catch (e) {
-        setSyncUI('err', 'تم الحفظ على جهازك (تعذر الرفع للسحابة)');
-      }
-    }
-
-    function render() {
-      const grid = document.getElementById('juzGrid');
-      if (!grid) return;
-
-      const parts = Array.isArray(state.parts) && state.parts.length === 30 ? state.parts : createDefaultState().parts;
-      state.parts = parts;
-
-      const titleEl = document.getElementById('khatmahTitle');
-      if (titleEl) {
-        titleEl.innerHTML = `<span>${escapeHtml(state.title || '📖 ختمة القرآن الكريم')}</span><span class="text-xs bg-white/15 px-2 py-0.5 rounded-full font-sans font-normal">تعديل ✎</span>`;
-      }
-
-      const completed = parts.filter(p => p.status === 'completed').length;
-      const reading = parts.filter(p => p.status === 'reading').length;
-      const available = Math.max(0, 30 - completed - reading);
-      const pct = Math.round((completed / 30) * 100);
-
-      document.getElementById('countAvailable').textContent = available;
-      document.getElementById('countReading').textContent = reading;
-      document.getElementById('countCompleted').textContent = completed;
-      document.getElementById('progressText').textContent = `${completed} / 30 جزء (${pct}%)`;
-      document.getElementById('progressBar').style.width = `${pct}%`;
-
-      grid.innerHTML = '';
-
-      parts.forEach((part, idx) => {
-        if (currentFilter !== 'all' && part.status !== currentFilter) return;
-
-        let cardStyle = 'bg-white border-slate-200 hover:border-emerald-400';
-        let badge = '<span class="text-[11px] bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full font-semibold">متاح للحجز</span>';
-        let readerHtml = '<span class="text-xs text-slate-400 mt-1 block">اضغط للاختيار</span>';
-
-        if (part.status === 'reading') {
-          cardStyle = 'bg-amber-50 border-amber-300 shadow-sm';
-          badge = '<span class="text-[11px] bg-amber-200/80 text-amber-900 px-2 py-0.5 rounded-full font-bold">⏳ جاري القراءة</span>';
-          readerHtml = `<span class="text-xs font-bold text-amber-950 mt-1.5 block truncate">👤 ${escapeHtml(part.reader)}</span>`;
-        } else if (part.status === 'completed') {
-          cardStyle = 'bg-emerald-50 border-emerald-400 shadow-sm';
-          badge = '<span class="text-[11px] bg-emerald-600 text-white px-2 py-0.5 rounded-full font-bold">✅ تمت القراءة</span>';
-          readerHtml = `<span class="text-xs font-bold text-emerald-900 mt-1.5 block truncate">👤 ${escapeHtml(part.reader)}</span>`;
+            currentUser = result.data.user;
         }
 
-        const card = document.createElement('button');
-        card.type = 'button';
-        card.onclick = () => openJuzModal(idx);
-        card.className = `juz-card border-2 rounded-2xl p-3 text-right flex flex-col justify-between min-h-[104px] ${cardStyle}`;
-        card.innerHTML = `
-          <div class="flex items-center justify-between w-full">
-            <span class="w-7 h-7 rounded-lg bg-emerald-800 text-white text-xs font-bold flex items-center justify-center">${part.number}</span>
-            ${badge}
-          </div>
-          <div class="mt-2 w-full">
-            <div class="font-bold text-sm text-slate-800">${JUZ_NAMES[idx]}</div>
-            ${readerHtml}
-          </div>
-        `;
-        grid.appendChild(card);
-      });
+        await loadParts();
+
+    } catch (error) {
+
+        console.error(error);
+
+        showMessage(
+            "تعذر الاتصال بحساب الختمة. حاول تحديث الصفحة.",
+            true
+        );
     }
+}
 
-    function setFilter(f) {
-      currentFilter = f;
-      document.querySelectorAll('.filter-btn').forEach(btn => {
-        btn.className = 'filter-btn bg-white text-slate-600 border border-slate-200 px-4 py-1.5 rounded-full text-sm font-semibold shrink-0';
-      });
-      const activeBtn = document.getElementById('filter-' + f);
-      if (activeBtn) {
-        activeBtn.className = 'filter-btn bg-emerald-700 text-white px-4 py-1.5 rounded-full text-sm font-semibold shadow-sm shrink-0';
-      }
-      render();
-    }
+// Load parts
 
-    function openJuzModal(idx) {
-      selectedJuz = idx;
-      const part = state.parts[idx];
-      const savedName = localStorage.getItem('khatmah_user_name') || '';
-      document.getElementById('modalTitle').textContent = `${JUZ_NAMES[idx]} (رقم ${part.number})`;
-      const body = document.getElementById('modalBody');
+async function loadParts() {
 
-      if (part.status === 'available') {
-        body.innerHTML = `
-          <label class="block text-sm font-semibold text-slate-700 mb-1.5">اكتب اسمك لحجز الجزء:</label>
-          <input id="readerInput" type="text" value="${escapeHtml(savedName)}" placeholder="مثال: أسامة حسن" class="w-full border-2 border-slate-200 focus:border-emerald-600 rounded-xl px-3.5 py-2.5 text-sm outline-none mb-4" />
-          <button onclick="reserveJuz()" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-3 rounded-xl shadow transition">
-            📖 حجز الجزء والبدء في القراءة
-          </button>
-        `;
-        setTimeout(() => document.getElementById('readerInput')?.focus(), 100);
-      } else if (part.status === 'reading') {
-        body.innerHTML = `
-          <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 mb-4 text-sm">
-            <span class="text-slate-600">القارئ الحالي:</span>
-            <strong class="text-amber-950 block text-base mt-0.5">👤 ${escapeHtml(part.reader)}</strong>
-          </div>
-          <div class="space-y-2.5">
-            <button onclick="completeJuz()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-xl shadow transition">
-              ✅ تمت القراءة بحمد الله
-            </button>
-            <button onclick="releaseJuz()" class="w-full bg-rose-50 hover:bg-rose-100 text-rose-700 font-semibold py-2.5 rounded-xl border border-rose-200 transition text-sm">
-              إلغاء الحجز وإتاحته لغيري
-            </button>
-          </div>
-        `;
-      } else {
-        body.innerHTML = `
-          <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 mb-4 text-sm">
-            <span class="text-emerald-700 font-semibold">تقبّل الله طاعتكم 🤲</span>
-            <strong class="text-emerald-950 block text-base mt-1">أتمّ قراءته: ${escapeHtml(part.reader)}</strong>
-          </div>
-          <div class="space-y-2">
-            <button onclick="backToReading()" class="w-full bg-amber-100 hover:bg-amber-200 text-amber-900 font-semibold py-2.5 rounded-xl text-sm transition">
-              تراجع (إرجاعه إلى جاري القراءة)
-            </button>
-            <button onclick="releaseJuz()" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-semibold py-2 rounded-xl text-xs transition">
-              إلغاء وتفريغ الجزء
-            </button>
-          </div>
-        `;
-      }
+    const { data, error } = await db
+        .from("khatmah_parts")
+        .select(
+            "part_number,reader_name,status,user_id"
+        )
+        .order("part_number");
 
-      const modal = document.getElementById('actionModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
+    if (error) {
 
-    function closeModal() {
-      const modal = document.getElementById('actionModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
+        console.error(error);
 
-    function reserveJuz() {
-      const name = document.getElementById('readerInput').value.trim();
-      if (!name) {
-        showToast('من فضلك اكتب اسمك أولاً');
+        showMessage(
+            "تعذر تحميل الأجزاء. تأكد من الاتصال بالإنترنت.",
+            true
+        );
+
         return;
-      }
-      localStorage.setItem('khatmah_user_name', name);
-      state.parts[selectedJuz].status = 'reading';
-      state.parts[selectedJuz].reader = name;
-      closeModal();
-      saveState();
-      showToast(`تم حجز ${JUZ_NAMES[selectedJuz]} باسم ${name}`);
     }
 
-    function completeJuz() {
-      state.parts[selectedJuz].status = 'completed';
-      closeModal();
-      saveState();
-      showToast(`تقبل الله! تم إتمام ${JUZ_NAMES[selectedJuz]} ✅`);
+    if (!data || data.length !== 30) {
+
+        showMessage(
+            "بيانات الختمة غير مكتملة. راجع إعدادات قاعدة البيانات.",
+            true
+        );
+
+        return;
     }
 
-    function backToReading() {
-      state.parts[selectedJuz].status = 'reading';
-      closeModal();
-      saveState();
+    parts = data;
+
+    renderStats();
+    renderParts();
+}
+
+// Statistics
+
+function renderStats() {
+
+    const available = parts.filter(
+        p => p.status === "available"
+    ).length;
+
+    const reserved = parts.filter(
+        p => p.status === "reserved"
+    ).length;
+
+    const completed = parts.filter(
+        p => p.status === "completed"
+    ).length;
+
+    document.getElementById("availableCount")
+        .textContent = available;
+
+    document.getElementById("reservedCount")
+        .textContent = reserved;
+
+    document.getElementById("completedCount")
+        .textContent = completed;
+
+    const percentage = Math.round(
+        completed / 30 * 100
+    );
+
+    document.getElementById("progressFill")
+        .style.width = percentage + "%";
+
+    document.getElementById("progressText")
+        .textContent = percentage + "% من الختمة";
+
+    if (completed === 30) {
+        showMessage(
+            "🎉 الحمد لله، اكتملت ختمة القرآن الكريم. تقبل الله من الجميع."
+        );
+    }
+}
+
+// Create HTML elements safely
+
+function element(tag, className, text) {
+
+    const el = document.createElement(tag);
+
+    if (className) {
+        el.className = className;
     }
 
-    function releaseJuz() {
-      state.parts[selectedJuz].status = 'available';
-      state.parts[selectedJuz].reader = '';
-      closeModal();
-      saveState();
-      showToast('تم إتاحة الجزء مرة أخرى');
+    if (text !== undefined) {
+        el.textContent = text;
     }
 
-    function editTitle() {
-      const next = prompt('اكتب عنوان أو نية الختمة:', state.title);
-      if (next && next.trim()) {
-        state.title = next.trim();
-        saveState();
-      }
+    return el;
+}
+
+// Render parts
+
+function renderParts() {
+
+    container.replaceChildren();
+
+    let filtered = parts;
+
+    if (currentTab === "mine") {
+
+        filtered = parts.filter(
+            p => p.user_id === currentUser?.id
+        );
+
+    } else if (currentTab === "completed") {
+
+        filtered = parts.filter(
+            p => p.status === "completed"
+        );
     }
 
-    function openResetModal() {
-      const m = document.getElementById('resetModal');
-      m.classList.remove('hidden');
-      m.classList.add('flex');
+    if (filtered.length === 0) {
+
+        container.appendChild(
+            element(
+                "div",
+                "empty",
+                "لا توجد أجزاء في هذا القسم حاليًا."
+            )
+        );
+
+        return;
     }
 
-    function closeResetModal() {
-      const m = document.getElementById('resetModal');
-      m.classList.add('hidden');
-      m.classList.remove('flex');
+    filtered.forEach(part => {
+
+        const card = element(
+            "article",
+            "card " + part.status
+        );
+
+        card.appendChild(
+            element(
+                "div",
+                "part-number",
+                "الجزء " + part.part_number
+            )
+        );
+
+        const statusNames = {
+            available: "🟢 متاح للحجز",
+            reserved: "⏳ جاري القراءة",
+            completed: "✅ تمت القراءة"
+        };
+
+        const statusClasses = {
+            available: "available-status",
+            reserved: "reserved-status",
+            completed: "completed-status"
+        };
+
+        card.appendChild(
+            element(
+                "div",
+                "status " + statusClasses[part.status],
+                statusNames[part.status]
+            )
+        );
+
+        if (part.reader_name) {
+
+            card.appendChild(
+                element(
+                    "div",
+                    "reader",
+                    "👤 " + part.reader_name
+                )
+            );
+        }
+
+        const isMine =
+            part.user_id === currentUser?.id;
+
+        if (part.status === "available") {
+
+            const button = element(
+                "button",
+                "action",
+                "حجز الجزء"
+            );
+
+            button.type = "button";
+            button.disabled = busy || !currentUser;
+
+            button.addEventListener("click", () => {
+                reservePart(part.part_number);
+            });
+
+            card.appendChild(button);
+        }
+
+        if (part.status === "reserved" && isMine) {
+
+            const completeButton = element(
+                "button",
+                "action complete",
+                "✅ أتممت القراءة"
+            );
+
+            completeButton.type = "button";
+            completeButton.disabled = busy;
+
+            completeButton.addEventListener("click", () => {
+                completePart(part.part_number);
+            });
+
+            card.appendChild(completeButton);
+
+            const cancelButton = element(
+                "button",
+                "action cancel",
+                "إلغاء الحجز"
+            );
+
+            cancelButton.type = "button";
+            cancelButton.disabled = busy;
+
+            cancelButton.addEventListener("click", () => {
+                cancelPart(part.part_number);
+            });
+
+            card.appendChild(cancelButton);
+        }
+
+        container.appendChild(card);
+    });
+}
+
+// Execute database operation
+
+async function runOperation(functionName, parameters) {
+
+    if (busy || !currentUser) {
+        return;
     }
 
-    function confirmReset() {
-      state.parts = Array.from({ length: 30 }, (_, i) => ({
-        number: i + 1,
-        status: 'available',
-        reader: ''
-      }));
-      closeResetModal();
-      saveState();
-      showToast('تم بدء ختمة جديدة بنجاح');
+    busy = true;
+    renderParts();
+    hideMessage();
+
+    try {
+
+        const { data, error } = await db.rpc(
+            functionName,
+            parameters
+        );
+
+        if (error) throw error;
+
+        if (data !== true) {
+
+            showMessage(
+                "العملية لم تتم. ربما تغيرت حالة الجزء. سيتم تحديث البيانات.",
+                true
+            );
+
+        } else {
+
+            showMessage("✅ تمت العملية بنجاح.");
+        }
+
+    } catch (error) {
+
+        console.error(error);
+
+        showMessage(
+            "حدث خطأ أثناء تنفيذ العملية. حاول مرة أخرى.",
+            true
+        );
+
+    } finally {
+
+        busy = false;
+        await loadParts();
+    }
+}
+
+// Reserve part
+
+async function reservePart(partNumber) {
+
+    const readerName = nameInput.value.trim();
+
+    if (readerName.length < 2 || readerName.length > 80) {
+
+        showMessage(
+            "من فضلك اكتب اسمك من حرفين إلى 80 حرفًا.",
+            true
+        );
+
+        nameInput.focus();
+
+        return;
     }
 
-    function buildSummaryText() {
-      const completed = state.parts.filter(p => p.status === 'completed');
-      const reading = state.parts.filter(p => p.status === 'reading');
-      const available = state.parts.filter(p => p.status === 'available');
+    await runOperation(
+        "reserve_part",
+        {
+            p_part_number: partNumber,
+            p_reader_name: readerName
+        }
+    );
+}
 
-      let msg = `*${state.title}*
-`;
-      msg += `📊 الإنجاز: ${completed.length} من 30 جزء
+// Complete part
 
-`;
+async function completePart(partNumber) {
 
-      if (available.length > 0) {
-        msg += `🟢 *الأجزاء المتاحة (${available.length}):*
-`;
-        msg += available.map(p => p.number).join(' - ') + '
+    const confirmed = confirm(
+        "هل أتممت قراءة الجزء " + partNumber + "؟"
+    );
 
-';
-      } else {
-        msg += `🎉 *تم حجز جميع الأجزاء بفضل الله!*
+    if (!confirmed) return;
 
-`;
-      }
+    await runOperation(
+        "complete_part",
+        {
+            p_part_number: partNumber
+        }
+    );
+}
 
-      if (reading.length > 0) {
-        msg += `⏳ *جاري القراءة:*
-`;
-        reading.forEach(p => { msg += `• جزء ${p.number}: ${p.reader}
-`; });
-        msg += '
-';
-      }
+// Cancel reservation
 
-      if (completed.length > 0) {
-        msg += `✅ *تمت القراءة:*
-`;
-        completed.forEach(p => { msg += `• جزء ${p.number}: ${p.reader}
-`; });
-        msg += '
-';
-      }
+async function cancelPart(partNumber) {
 
-      msg += `🔗 *رابط المشاركة والحجز المباشر:*
-${window.location.href}`;
-      return msg;
+    const confirmed = confirm(
+        "هل تريد إلغاء حجز الجزء " + partNumber + "؟"
+    );
+
+    if (!confirmed) return;
+
+    await runOperation(
+        "cancel_part",
+        {
+            p_part_number: partNumber
+        }
+    );
+}
+
+// Tabs
+
+document.querySelectorAll(".tab").forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        document.querySelectorAll(".tab").forEach(tab => {
+            tab.classList.remove("active");
+        });
+
+        button.classList.add("active");
+
+        currentTab = button.dataset.tab;
+
+        renderParts();
+    });
+});
+
+// WhatsApp sharing
+
+document.getElementById("shareButton")
+    .addEventListener("click", () => {
+
+        const text =
+            "🕌 ختمة القرآن الكريم\n" +
+            "مسجد صلاح الدين الأيوبي\n\n" +
+            "شارك معنا في ختمة القرآن الكريم.\n" +
+            "اختر الجزء الذي ترغب في قراءته:\n\n" +
+            window.location.href;
+
+        const url =
+            "https://wa.me/?text=" +
+            encodeURIComponent(text);
+
+        window.open(
+            url,
+            "_blank",
+            "noopener,noreferrer"
+        );
+    });
+
+// Refresh shared data every 8 seconds
+
+setInterval(() => {
+
+    if (currentUser && !busy && !document.hidden) {
+        loadParts();
     }
 
-    function shareWhatsApp() {
-      const text = encodeURIComponent(buildSummaryText());
-      window.open(`https://wa.me/?text=${text}`, '_blank');
-    }
+}, 8000);
 
-    function copySummary() {
-      navigator.clipboard.writeText(buildSummaryText()).then(() => {
-        showToast('تم نسخ التقرير والرابط للحافظة 📋');
-      });
-    }
+// Start
 
-    function escapeHtml(str) {
-      return String(str || '').replace(/[&<>"']/g, m => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-      }[m]));
-    }
+initializeAuth();
 
-    render();
-    initCloudSync();
-  </script>
+</script>
+
 </body>
 </html>
